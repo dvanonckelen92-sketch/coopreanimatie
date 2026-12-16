@@ -23,7 +23,7 @@ const [gingelom, sintTruiden, heers] = site.werkgebied;
   <section>
     <div class="wrap grid border-t-2 border-white pt-0 pb-24 sm:pb-32 lg:grid-cols-3">
       {[
-        ['Gingelom', 'Thuisbasis', `Hier woon ik en hier staat het materiaal. Wie de huurset zelf ophaalt, komt naar Gingelom en betaalt geen levering. Ik kom net zo goed naar ${lijst(gingelom.deelgemeenten)}.`],
+        ['Gingelom', 'Thuisbasis', `Hier woon ik en van hieruit vertrek ik. Wie een huurset zelf ophaalt, komt naar Gingelom en betaalt geen levering. Ik kom net zo goed naar ${lijst(gingelom.deelgemeenten)}.`],
         ['Sint-Truiden', 'Stad', `De grootste gemeente in de buurt, met de meeste sportclubs, scholen en bedrijven. Een reanimatiecursus geef ik in het centrum net zo goed als in ${lijst(sintTruiden.deelgemeenten)}.`],
         ['Heers', 'Buurgemeente', `Landelijk, met kleine dorpskernen en een rijk verenigingsleven. Ik kom naar Heers en naar ${lijst(heers.deelgemeenten)}.`],
       ].map(([naam, rol, tekst], i) => (

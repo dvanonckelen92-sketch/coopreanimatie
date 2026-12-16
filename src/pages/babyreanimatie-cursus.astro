@@ -12,14 +12,14 @@ const leer = [
   ['Beademen', 'Bij kinderen is beademing extra belangrijk. Je oefent het op de Little Baby en Little Junior.'],
   ['Hartmassage', 'Met twee duimen bij een baby, met één of twee handen bij een kind. De pop toont of je diep genoeg duwt.'],
   ['Verslikking', 'Wat je doet als een kind zich verslikt en niet meer kan hoesten of ademen.'],
-  ['AED bij kinderen', 'Ook bij een kind mag en moet je een AED gebruiken. Je leert hoe.'],
+  ['AED bij kinderen', 'Ook bij een kind gebruik je een AED. Je oefent het met de AED-trainer: waar de elektroden komen bij een klein lijfje en hoe je samenwerkt met een tweede helper.'],
 ];
 
 const schema = {
   '@context': 'https://schema.org',
   '@type': 'Course',
   name: 'Cursus baby- en kinderreanimatie',
-  description: `Baby- en kinderreanimatie op Laerdal QCPR-poppen, ${cursus.duur}, maximaal ${maxGroep} deelnemers. Voor ouders, grootouders, onthaalouders en jeugdclubs.`,
+  description: `Baby- en kinderreanimatie met AED op Laerdal QCPR-poppen, met de nadruk op baby's en peuters, ${cursus.duur}, maximaal ${maxGroep} deelnemers. Voor ouders, grootouders, onthaalouders en jeugdclubs.`,
   inLanguage: 'nl-BE',
   provider: { '@id': `${site.url}/#organisatie` },
   offers: [
@@ -38,7 +38,7 @@ const schema = {
 >
   <PageHero
     titel="Cursus baby- en kinderreanimatie"
-    intro="Een baby reanimeer je anders dan een volwassene. Andere handen, andere diepte, en beademen is belangrijker. In drie uur oefen je het op een echte Little Baby en Little Junior QCPR, tot je het zonder nadenken kan."
+    intro="Een baby reanimeer je anders dan een volwassene. Andere handen, andere diepte, en beademen is belangrijker. In deze cursus ligt de nadruk op baby’s en peuters. In drie uur oefen je op een echte Little Baby en Little Junior QCPR, met de AED-trainer erbij, tot je het zonder nadenken kan."
   />
 
   <!-- Deelnemen -->
@@ -109,8 +109,13 @@ const schema = {
       <h3 class="text-2xl" data-reveal>Nu al iets weten?</h3>
       <p class="text-white/92" data-reveal>
         Op de pagina <a href="/wat-moet-ik-doen">wat moet ik doen bij een hartstilstand</a> staat ook
-        wat er anders is bij een kind of baby. Wil je de techniek voor volwassenen erbij leren, dan is
-        er de <a href="/reanimatiecursus">reanimatiecursus met AED</a>.
+        wat er anders is bij een kind of baby.
+      </p>
+      <h3 class="text-2xl" data-reveal>Verschil met de reanimatiecursus</h3>
+      <p class="text-white/92" data-reveal>
+        Ook in de <a href="/reanimatiecursus">reanimatiecursus met AED</a> komen peuters en baby’s aan
+        bod, naast volwassenen. Beide duren drie uur en kosten hetzelfde. Het verschil zit in waar de
+        nadruk ligt: hier gaat de meeste oefentijd naar de babypop en de kindpop, en naar verslikking.
       </p>
     </div>
   </section>

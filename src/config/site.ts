@@ -94,10 +94,14 @@ export const euro = (n: number) => (Number.isInteger(n) ? `€${n}` : `€${fmt.
 export const metBtw = (n: number) => Math.round(n * 1.21 * 100) / 100;
 
 /**
- * Opleidingen. Groepsprijzen voor bedrijven excl. btw, voor clubs en
- * particulieren incl. btw (zij recupereren geen btw). Bron: businessplan
- * december 2026.
+ * Opleidingen. Eén uurtarief voor een groep van maximaal 6, zodat de prijs
+ * alleen afhangt van het aantal uren. Bedragen excl. btw; particulieren en
+ * clubs betalen incl. btw (metBtw).
  */
+export const uurtarief = 115;
+
+const groepsprijs = (uren: number) => Math.round(uren * uurtarief * 100) / 100;
+
 export const opleidingen = [
   {
     id: 'basis',
@@ -106,8 +110,8 @@ export const opleidingen = [
     uren: 3,
     groep: 6,
     voorWie: 'Kleine bedrijven, teams, vriendengroepen',
-    prijs: 345,
-    btw: 'excl' as const,
+    inhoud: 'Volwassene, kind en baby, met AED',
+    prijs: groepsprijs(3),
     href: '/reanimatiecursus',
   },
   {
@@ -117,8 +121,8 @@ export const opleidingen = [
     uren: 3,
     groep: 6,
     voorWie: 'Ouders, grootouders, onthaalouders, jeugdclubs',
-    prijs: 240,
-    btw: 'excl' as const,
+    inhoud: 'Nadruk op baby en peuter, met AED',
+    prijs: groepsprijs(3),
     href: '/babyreanimatie-cursus',
   },
   {
@@ -128,8 +132,8 @@ export const opleidingen = [
     uren: 2.5,
     groep: 6,
     voorWie: 'Sportclubs, jeugdbewegingen, verenigingen',
-    prijs: 295,
-    btw: 'incl' as const,
+    inhoud: 'Volwassene, kind en baby, met AED',
+    prijs: groepsprijs(2.5),
     href: '/reanimatiecursus',
   },
   {
@@ -139,24 +143,43 @@ export const opleidingen = [
     uren: 2,
     groep: 6,
     voorWie: 'Wie eerder een cursus volgde',
-    prijs: 245,
-    btw: 'excl' as const,
+    inhoud: 'Volwassene, kind en baby, met AED',
+    prijs: groepsprijs(2),
     href: '/reanimatiecursus',
   },
 ];
 
-/** Open sessie baby- en kinderreanimatie, per persoon, incl. btw. */
-export const openSessiePrijs = 49;
 export const maxGroep = 6;
+
+/**
+ * Open sessie baby- en kinderreanimatie, per persoon, incl. btw. Mag nooit
+ * goedkoper zijn dan een plaats in een eigen groep van 6 (incl. btw).
+ */
+export const openSessiePrijs = 75;
+{
+  const babyGroep = opleidingen.find((o) => o.id === 'baby-kind')!;
+  const perPlaats = metBtw(babyGroep.prijs) / maxGroep;
+  if (openSessiePrijs < perPlaats) {
+    throw new Error(`Open sessie (${openSessiePrijs}) is goedkoper dan een plaats in een groep (${perPlaats.toFixed(2)}).`);
+  }
+}
+
 export const gratisKm = 25;
 export const kmPrijs = 0.4;
 
-/** Verhuur, alle bedragen excl. btw. */
+/**
+ * Verhuur, alle bedragen excl. btw. Op aanvraag: het materiaal wordt per
+ * opdracht aangekocht of vrijgehouden, dus geen verhuur op korte termijn.
+ * Prijzen afgestemd op de markt (december 2026: losse QCPR-pop elders
+ * €32,50 tot €50 per dag excl. btw).
+ */
 export const verhuur = [
-  { wat: 'Familieset', detail: 'Volwassen, kind- en baby-QCPR-pop, 1 AED-trainer en een tablet met de QCPR-app', dag: 65, weekend: 95, week: 165 },
-  { wat: 'Losse QCPR-pop', detail: 'Volwassene, kind of baby', dag: 15, weekend: 25, week: 45 },
-  { wat: 'Losse AED-trainer', detail: 'Oefentoestel zonder echte schok', dag: 15, weekend: 25, week: 45 },
+  { wat: 'Familieset', detail: 'Volwassen, kind- en baby-QCPR-pop, 1 AED-trainer en een tablet met de QCPR-app', dag: 95, weekend: 140, week: 240 },
+  { wat: 'Losse QCPR-pop', detail: 'Volwassene, kind of baby', dag: 30, weekend: 45, week: 80 },
+  { wat: 'Losse AED-trainer', detail: 'Oefentoestel zonder echte schok', dag: 25, weekend: 40, week: 70 },
 ];
+/** TE BEVESTIGEN: hoeveel weken vooraf een huur aangevraagd moet worden. */
+export const verhuurWekenVooraf = 3;
 export const waarborg = 200;
 export const leveringPrijs = 35;
 export const reinigingBoete = 25;
