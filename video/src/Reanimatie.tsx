@@ -29,7 +29,9 @@ const DUW_EIND = DUW_START + 30 * SLAG;
 const ADEM_START = 100;
 const ADEM_EIND = ADEM_START + 10 * 30;
 
-const DUUR = { intro: 120, s1: 270, s2: 270, s3: ADEM_EIND + 110, s4: Math.ceil(DUW_EIND) + 110, s5: 360, outro: 180 };
+// Optioneel beademen: twee beademingen van ongeveer 1 s (ERC 2025).
+const BLAAS = [170, 232];
+const DUUR = { intro: 120, s1: 270, s2: 270, s3: ADEM_EIND + 110, s4: Math.ceil(DUW_EIND) + 110, s4b: 340, s5: 360, outro: 180 };
 export const totaal = Object.values(DUUR).reduce((a, b) => a + b, 0);
 
 const uit = Easing.bezier(0.16, 1, 0.3, 1);
@@ -206,6 +208,34 @@ const AdemKlok = () => {
   );
 };
 
+/** Zijaanzicht: helper beademt, de borstkas komt omhoog en zakt weer. */
+function borstOp(f: number) {
+  return Math.max(...BLAAS.map((b) => interpolate(f, [b, b + 30, b + 34, b + 54], [0, 1, 1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' })));
+}
+
+const Beadem = () => {
+  const f = useCurrentFrame();
+  const r = borstOp(f) * 12;
+  const blaast = BLAAS.some((b) => f >= b && f < b + 30);
+  const onder = useIn(60);
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+      <Icoon>
+        <g {...lijn}>
+          <path d="M14 176H186" />
+          <circle cx="46" cy="150" r="20" />
+          <path d={`M68 140c20-${12 + r} 70-${14 + r} 104 0v24H68z`} />
+          {/* Hoofd van de helper, mond op de mond. */}
+          <circle cx="70" cy="106" r="20" />
+          <path d="M58 124l-6 8" strokeDasharray="3 6" opacity={blaast ? 1 : 0} />
+          <path d={`M124 ${112 - r}v-22m-9 9l9-9l9 9`} opacity={r / 12} />
+        </g>
+      </Icoon>
+      <div style={{ ...onder, fontSize: 30, fontWeight: 700, marginTop: 8, textAlign: 'center' }}>Met een pocketmasker hoeft<br />de neus niet dicht.</div>
+    </div>
+  );
+};
+
 const Aed = () => {
   const f = useCurrentFrame();
   const flits = f > 200 && f < 230 ? interpolate(f, [200, 206, 230], [0, 1, 0]) : 0;
@@ -221,7 +251,7 @@ const Aed = () => {
 };
 
 /** Opbouw van een stap: icoon links, tekst rechts. */
-const Stap = ({ nr, titel, icoon, regels, extra }: { nr: number; titel: string; icoon: ReactNode; regels: { tekst: string; van: number; nadruk?: boolean }[]; extra?: ReactNode }) => {
+const Stap = ({ nr, label: tekstLabel, titel, icoon, regels, extra }: { nr: number; label?: string; titel: string; icoon: ReactNode; regels: { tekst: string; van: number; nadruk?: boolean }[]; extra?: ReactNode }) => {
   const label = useIn(6);
   const kop = useIn(12, 22);
   return (
@@ -230,7 +260,7 @@ const Stap = ({ nr, titel, icoon, regels, extra }: { nr: number; titel: string; 
         {icoon}
       </div>
       <div style={{ position: 'absolute', left: 780, top: 140, width: 1020 }}>
-        <div style={{ ...label, fontSize: 34, fontWeight: 900, letterSpacing: 2, textTransform: 'uppercase' }}>Stap {nr} van 5</div>
+        <div style={{ ...label, fontSize: 34, fontWeight: 900, letterSpacing: 2, textTransform: 'uppercase' }}>{tekstLabel ?? `Stap ${nr} van 5`}</div>
         <div style={{ ...kop, fontSize: 132, fontWeight: 900, lineHeight: 0.92, textTransform: 'uppercase', marginTop: 16 }}>{titel}</div>
         <div style={{ marginTop: 48, display: 'flex', flexDirection: 'column', gap: 22 }}>
           {regels.map((r) => <Regel key={r.tekst} {...r} />)}
@@ -337,6 +367,17 @@ export const Reanimatie = () => (
             { tekst: 'Midden op de borst, armen gestrekt.', van: 24 },
             { tekst: '5 tot 6 cm diep, 100 tot 120 per minuut.', van: 54 },
           ]} extra={<Teller />} />
+        </Scene>
+      </Series.Sequence>
+      <Series.Sequence durationInFrames={DUUR.s4b}>
+        <Scene duur={DUUR.s4b}>
+          <Stap nr={0} label="Optioneel · niemand is verplicht" titel="Beademen?" icoon={<Beadem />} regels={[
+            { tekst: 'Kantel het hoofd, til de kin op.', van: 24 },
+            { tekst: 'Knijp de neus dicht, sluit je mond goed af.', van: 70 },
+            { tekst: 'Blaas 1 seconde, tot de borst omhoogkomt.', van: 140 },
+            { tekst: '2 keer, samen max. 10 seconden. Dan weer 30 keer duwen.', van: 210 },
+            { tekst: 'Liever niet? Blijf gewoon duwen.', van: 270, nadruk: true },
+          ]} />
         </Scene>
       </Series.Sequence>
       <Series.Sequence durationInFrames={DUUR.s5}>

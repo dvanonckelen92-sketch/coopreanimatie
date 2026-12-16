@@ -43,7 +43,7 @@ const stappen = [
     punten: [
       'Leg de persoon op de rug op een harde ondergrond. Plaats de muis van je hand midden op de borstkas, je andere hand erbovenop.',
       'Armen gestrekt, schouders recht boven je handen. Duw 5 tot 6 cm diep, 100 tot 120 keer per minuut.',
-      'Laat de borst na elke duw volledig omhoogkomen. Heb je beademen geleerd, geef dan na 30 duwen 2 beademingen. Zo niet: blijf gewoon duwen.',
+      'Laat de borst na elke duw volledig omhoogkomen. Beademen is optioneel. Heb je het geleerd en wil je het, geef dan na 30 duwen 2 beademingen. Zo niet: blijf gewoon duwen.',
     ],
   },
   {
@@ -57,6 +57,16 @@ const stappen = [
   },
 ];
 
+// ERC 2025, Adult Basic Life Support: 30:2, beademing van ongeveer 1 s, samen max. 10 s onderbreking.
+const beademen: [string, string][] = [
+  ['Open de luchtweg', 'Leg een hand op het voorhoofd en kantel het hoofd achterover. Til met twee vingers van je andere hand de kin op.'],
+  ['Knijp de neus dicht', 'Gebruik de duim en wijsvinger van de hand op het voorhoofd. Laat de mond een beetje open en hou de kin omhoog.'],
+  ['Sluit goed af', 'Adem gewoon in en sluit je lippen goed rond de mond, zodat er geen lucht ontsnapt.'],
+  ['Blaas en kijk naar de borst', 'Blaas rustig, ongeveer 1 seconde, tot je de borstkas ziet omhoogkomen. Niet harder of langer blazen dan nodig.'],
+  ['Laat de borst zakken', 'Haal je mond weg en kijk hoe de borstkas weer zakt. Geef dan de tweede beademing.'],
+  ['Meteen terug naar 30 keer duwen', 'Stop samen nooit langer dan 10 seconden, ook als de beademingen niet lukten. Komt de borst niet omhoog, blijf dan gewoon duwen.'],
+];
+
 const faq = [
   {
     v: 'Kan ik iets fout doen bij reanimatie?',
@@ -64,7 +74,7 @@ const faq = [
   },
   {
     v: 'Moet ik ook beademen?',
-    a: 'Heb je beademen geleerd en durf je het, geef dan 2 beademingen na elke 30 duwen. Kan of wil je niet beademen, blijf dan onafgebroken duwen. Alleen duwen is veel beter dan niets.',
+    a: 'Nee, beademen is optioneel en niemand is verplicht het te doen. Heb je het geleerd en durf je het, geef dan 2 beademingen na elke 30 duwen, met of zonder pocketmasker. Kan of wil je niet beademen, blijf dan onafgebroken duwen. Alleen duwen is veel beter dan niets.',
   },
   {
     v: 'Kan een AED iemand pijn doen die hem niet nodig heeft?',
@@ -99,11 +109,11 @@ const schema = [
     '@type': 'VideoObject',
     name: 'Reanimatie in vijf stappen',
     description:
-      'Animatie zonder geluid: controleer of iemand reageert, bel 112, controleer de ademhaling, duw 30 keer en gebruik een AED.',
+      'Animatie zonder geluid: controleer of iemand reageert, bel 112, controleer de ademhaling, duw 30 keer, beadem als je dat wil en gebruik een AED.',
     thumbnailUrl: new URL(video.poster, site.url).href,
     contentUrl: new URL(video.src, site.url).href,
     uploadDate: '2026-12-16',
-    duration: 'PT1M20S',
+    duration: 'PT1M32S',
     inLanguage: 'nl-BE',
   },
 ];
@@ -147,7 +157,7 @@ const schema = [
   <!-- VIDEO -->
   <section class="pb-20 sm:pb-28">
     <div class="wrap">
-      <h2 class="text-4xl sm:text-6xl" data-rijs>Bekijk het in 80 seconden</h2>
+      <h2 class="text-4xl sm:text-6xl" data-rijs>Bekijk het in anderhalve minuut</h2>
       <p class="mt-5 max-w-[56ch] text-lg leading-relaxed text-white/92" data-reveal>
         De vijf stappen als animatie. Er is geen geluid: alle uitleg staat in beeld en hieronder nog eens
         uitgeschreven.
@@ -191,6 +201,52 @@ const schema = [
           </div>
         </article>
       ))}
+    </div>
+  </section>
+
+  <!-- BEADEMEN -->
+  <section id="beademen" class="bg-rood-nacht">
+    <div class="wrap py-24 sm:py-32">
+      <div class="grid gap-8 lg:grid-cols-2 lg:items-end">
+        <h2 class="text-5xl sm:text-7xl" data-rijs>Beademen mag, maar hoeft niet</h2>
+        <p class="max-w-[50ch] text-lg leading-relaxed text-white/92" data-reveal>
+          Niemand is verplicht om te beademen. Heb je het geleerd en durf je het, dan wissel je
+          30 keer duwen af met 2 beademingen. Wil of kan je het niet, blijf dan gewoon duwen zonder te
+          stoppen. Zo staat het ook in de Europese richtlijnen van 2025.
+        </p>
+      </div>
+
+      <div class="mt-14 grid gap-10 lg:grid-cols-[1.4fr_1fr]">
+        <ol class="border-t-2 border-white/40">
+          {beademen.map(([t, u], i) => (
+            <li class="grid gap-2 border-b-2 border-white/40 py-6 sm:grid-cols-[3rem_1fr] sm:gap-6" data-reveal style={`--delay:${i * 70}ms`}>
+              <span class="tabcijfers text-3xl font-black" aria-hidden="true">{i + 1}</span>
+              <div>
+                <h3 class="text-xl font-black uppercase sm:text-2xl">{t}</h3>
+                <p class="mt-2 text-lg leading-relaxed text-white/92">{u}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+
+        <aside class="paneel self-start" data-reveal>
+          <h3 class="text-2xl font-black uppercase">Met een pocketmasker</h3>
+          <p class="mt-4 leading-relaxed text-white/92">
+            Een pocketmasker is een klein plastic masker met een ventiel. Je blaast erdoor, zonder
+            contact met de mond van de ander. Het masker bedekt mond en neus, dus de neus dichtknijpen
+            hoeft dan niet. Druk het met beide handen goed aan, terwijl je het hoofd gekanteld en de
+            kin omhoog houdt.
+          </p>
+          <p class="mt-4 leading-relaxed text-white/92">
+            Heb je er geen bij de hand? Ga dan niet zoeken en begin te duwen. Het risico op een
+            besmetting bij reanimeren is klein.
+          </p>
+          <p class="mt-4 leading-relaxed text-white/92">
+            Beademen leer je het best op een oefenpop die toont of de borstkas omhoog komt. Dat doen we
+            in de <a href="/reanimatiecursus" class="font-bold underline">reanimatiecursus</a>.
+          </p>
+        </aside>
+      </div>
     </div>
   </section>
 
