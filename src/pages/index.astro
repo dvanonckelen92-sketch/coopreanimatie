@@ -6,7 +6,7 @@ import SetFoto from '../components/SetFoto.astro';
 import Hartslag from '../components/Hartslag.astro';
 import CtaBand from '../components/CtaBand.astro';
 import logo from '../assets/logo-wit.png';
-import { opleidingen, verhuur, euro, maxGroep, openSessiePrijs } from '../config/site';
+import { opleidingen, verhuur, euro, metBtw, maxGroep, openSessiePrijs } from '../config/site';
 
 const stappen = [
   {
@@ -171,7 +171,7 @@ const stappen = [
         <h2 class="text-5xl sm:text-7xl" data-rijs>Opleidingen bij jou</h2>
         <p class="max-w-[46ch] text-lg leading-relaxed text-white/92" data-reveal>
           In je bedrijf, je clublokaal of je woonkamer. Materiaal, een deelnamebewijs per deelnemer en
-          verplaatsing tot 25 km zitten in de prijs.
+          verplaatsing tot 25 km zitten in de prijs. Eén tarief per uur, dus je betaalt alleen voor de tijd die je kiest.
         </p>
       </div>
 
@@ -182,11 +182,12 @@ const stappen = [
               <span>
                 <span class="block text-2xl font-black uppercase sm:text-3xl">{o.naam}</span>
                 <span class="text-white/92">{o.voorWie}</span>
+                <span class="block text-sm font-bold text-white/92">{o.inhoud}</span>
               </span>
               <span class="tabcijfers font-bold text-white/92">{o.duur} · max. {o.groep}</span>
               <span class="flex items-baseline gap-2 sm:justify-end">
                 <span class="tabcijfers text-4xl font-black">{euro(o.prijs)}</span>
-                <span class="text-xs text-white/92">per groep<br />{o.btw === 'incl' ? 'incl.' : 'excl.'} btw</span>
+                <span class="text-xs text-white/92">per groep, excl. btw<br /><span class="tabcijfers">{euro(metBtw(o.prijs))}</span> incl. btw</span>
               </span>
             </a>
           </li>

@@ -94,10 +94,14 @@ export const euro = (n: number) => (Number.isInteger(n) ? `€${n}` : `€${fmt.
 export const metBtw = (n: number) => Math.round(n * 1.21 * 100) / 100;
 
 /**
- * Opleidingen. Groepsprijzen voor bedrijven excl. btw, voor clubs en
- * particulieren incl. btw (zij recupereren geen btw). Bron: businessplan
- * december 2026.
+ * Opleidingen. Eén uurtarief voor een groep van maximaal 6, zodat de prijs
+ * alleen afhangt van het aantal uren. Bedragen excl. btw; particulieren en
+ * clubs betalen incl. btw (metBtw).
  */
+export const uurtarief = 115;
+
+const groepsprijs = (uren: number) => Math.round(uren * uurtarief * 100) / 100;
+
 export const opleidingen = [
   {
     id: 'basis',
@@ -106,8 +110,8 @@ export const opleidingen = [
     uren: 3,
     groep: 6,
     voorWie: 'Kleine bedrijven, teams, vriendengroepen',
-    prijs: 345,
-    btw: 'excl' as const,
+    inhoud: 'Volwassene, kind en baby, met AED',
+    prijs: groepsprijs(3),
     href: '/reanimatiecursus',
   },
   {
@@ -117,8 +121,8 @@ export const opleidingen = [
     uren: 3,
     groep: 6,
     voorWie: 'Ouders, grootouders, onthaalouders, jeugdclubs',
-    prijs: 240,
-    btw: 'excl' as const,
+    inhoud: 'Nadruk op baby en peuter, met AED',
+    prijs: groepsprijs(3),
     href: '/babyreanimatie-cursus',
   },
   {
@@ -128,8 +132,8 @@ export const opleidingen = [
     uren: 2.5,
     groep: 6,
     voorWie: 'Sportclubs, jeugdbewegingen, verenigingen',
-    prijs: 295,
-    btw: 'incl' as const,
+    inhoud: 'Volwassene, kind en baby, met AED',
+    prijs: groepsprijs(2.5),
     href: '/reanimatiecursus',
   },
   {
@@ -139,15 +143,27 @@ export const opleidingen = [
     uren: 2,
     groep: 6,
     voorWie: 'Wie eerder een cursus volgde',
-    prijs: 245,
-    btw: 'excl' as const,
+    inhoud: 'Volwassene, kind en baby, met AED',
+    prijs: groepsprijs(2),
     href: '/reanimatiecursus',
   },
 ];
 
-/** Open sessie baby- en kinderreanimatie, per persoon, incl. btw. */
-export const openSessiePrijs = 49;
 export const maxGroep = 6;
+
+/**
+ * Open sessie baby- en kinderreanimatie, per persoon, incl. btw. Mag nooit
+ * goedkoper zijn dan een plaats in een eigen groep van 6 (incl. btw).
+ */
+export const openSessiePrijs = 75;
+{
+  const babyGroep = opleidingen.find((o) => o.id === 'baby-kind')!;
+  const perPlaats = metBtw(babyGroep.prijs) / maxGroep;
+  if (openSessiePrijs < perPlaats) {
+    throw new Error(`Open sessie (${openSessiePrijs}) is goedkoper dan een plaats in een groep (${perPlaats.toFixed(2)}).`);
+  }
+}
+
 export const gratisKm = 25;
 export const kmPrijs = 0.4;
 

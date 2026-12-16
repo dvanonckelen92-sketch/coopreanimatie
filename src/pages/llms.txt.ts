@@ -1,9 +1,9 @@
 import type { APIRoute } from 'astro';
-import { site, opleidingen, verhuur, euro, openSessiePrijs, waarborg, leveringPrijs, gratisKm, kmPrijs, addressLine, maxGroep } from '../config/site';
+import { site, opleidingen, verhuur, euro, metBtw, uurtarief, openSessiePrijs, waarborg, leveringPrijs, gratisKm, kmPrijs, addressLine, maxGroep } from '../config/site';
 
 export const GET: APIRoute = () => {
   const o = opleidingen
-    .map((x) => `- ${x.naam}: ${x.duur}, max. ${x.groep} deelnemers, ${euro(x.prijs)} per groep ${x.btw === 'incl' ? 'incl.' : 'excl.'} btw. Voor: ${x.voorWie.toLowerCase()}.`)
+    .map((x) => `- ${x.naam}: ${x.duur}, max. ${x.groep} deelnemers, ${euro(x.prijs)} per groep excl. btw (${euro(metBtw(x.prijs))} incl. btw). Inhoud: ${x.inhoud}. Voor: ${x.voorWie.toLowerCase()}.`)
     .join('\n');
   const v = verhuur
     .map((x) => `- ${x.wat} (${x.detail}): ${euro(x.dag)} per dag, ${euro(x.weekend)} per weekend, ${euro(x.week)} per week, excl. btw.`)
@@ -20,8 +20,10 @@ ${site.name} is een handelsnaam van ${site.owner.name} (${site.owner.role}), ${a
 
 Op locatie bij de klant, in groepen van maximaal ${maxGroep}, op Laerdal QCPR-poppen (volwassene, kind, baby) met 1 AED-trainer. Inbegrepen: materiaal, QCPR-race, deelnamebewijs per deelnemer (geen officieel attest), verplaatsing tot ${gratisKm} km vanaf Gingelom (daarboven ${euro(kmPrijs)} per km boven ${gratisKm} km, heen en terug). Geen wettelijke opleiding bedrijfshulpverlener.
 
+Prijs: één uurtarief van ${euro(uurtarief)} excl. btw (${euro(metBtw(uurtarief))} incl. btw) voor een groep tot ${maxGroep}, dus de prijs hangt alleen af van het aantal uren. Bedrijven betalen excl. btw, clubs en particulieren incl. btw. In elke formule komen volwassene, kind (peuter) en baby aan bod, met AED. De cursus baby- en kinderreanimatie legt de nadruk op baby's en peuters.
+
 ${o}
-- Open sessie baby- en kinderreanimatie: ${euro(openSessiePrijs)} per persoon incl. btw.
+- Open sessie baby- en kinderreanimatie: ${euro(openSessiePrijs)} per persoon incl. btw. Per persoon is nooit goedkoper dan een plaats in een eigen groep.
 
 ## Verhuur
 
