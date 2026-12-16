@@ -170,23 +170,23 @@ const stappen = [
       <div class="grid gap-6 lg:grid-cols-[1fr_1fr] lg:items-end">
         <h2 class="text-5xl sm:text-7xl" data-rijs>Opleidingen bij jou</h2>
         <p class="max-w-[46ch] text-lg leading-relaxed text-white/92" data-reveal>
-          In je bedrijf, je clublokaal of je woonkamer. Materiaal, een deelnamebewijs per deelnemer en
-          verplaatsing tot 25 km zitten in de prijs. Eén tarief per uur, dus je betaalt alleen voor de tijd die je kiest.
+          In je bedrijf, je clublokaal of je woonkamer. Je betaalt per uur voor de hele groep. Materiaal en
+          verplaatsing tot 25 km zitten erin.
         </p>
       </div>
 
       <ul class="mt-14 border-t-2 border-white">
         {opleidingen.map((o, i) => (
           <li data-reveal style={`--delay:${i * 70}ms`}>
-            <a href={o.href} class="glans grid gap-2 border-b-2 border-white/40 py-6 transition-colors hover:border-white sm:grid-cols-[1.4fr_1fr_auto] sm:items-center sm:gap-8">
+            <a href={o.href} class="glans grid gap-2 border-b-2 border-white/40 py-6 transition-colors hover:border-white lg:grid-cols-[minmax(0,1fr)_10rem_21rem] lg:items-center lg:gap-10">
               <span>
                 <span class="block text-2xl font-black uppercase sm:text-3xl">{o.naam}</span>
                 <span class="text-white/92">{o.voorWie}</span>
                 <span class="block text-sm font-bold text-white/92">{o.inhoud}</span>
               </span>
               <span class="tabcijfers font-bold text-white/92">{o.duur} · max. {o.groep}</span>
-              <span class="flex items-baseline gap-2 sm:justify-end">
-                <span class="tabcijfers text-4xl font-black">{euro(o.prijs)}</span>
+              <span class="grid grid-cols-[auto_auto] items-baseline justify-start gap-x-3 lg:grid-cols-[1fr_8.5rem]">
+                <span class="tabcijfers text-4xl font-black lg:text-right">{euro(o.prijs)}</span>
                 <span class="text-xs text-white/92">per groep, excl. btw<br /><span class="tabcijfers">{euro(metBtw(o.prijs))}</span> incl. btw</span>
               </span>
             </a>

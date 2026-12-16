@@ -12,7 +12,6 @@ const programma = [
   ['De AED-trainer', 'Elektroden plakken, luisteren, samenwerken met een tweede helper.'],
   ['Kind en baby', 'Ook peuters en baby’s komen aan bod. Je oefent op de Little Junior en Little Baby: minder diep duwen, bij een baby met twee duimen, en beademen weegt zwaarder door.'],
   ['Stabiele zijligging', 'Voor wie wel ademt maar niet reageert.'],
-  ['QCPR-race', 'Twee minuten duwen, de app geeft scores. Een competitieve afsluiter die blijft hangen.'],
 ];
 
 const faq = [
@@ -30,7 +29,7 @@ const faq = [
   },
   {
     v: 'Krijgen deelnemers een attest?',
-    a: 'Nee, wel een deelnamebewijs met de inhoud en de datum van de opleiding. Een officieel attest, zoals voor bedrijfshulpverleners of de kinderopvang, kan ik niet geven. Deze opleiding volg je niet voor een papier, maar voor jezelf en je naasten.',
+    a: 'Nee. Op aanvraag krijg je wel een deelnamebewijs met de inhoud en de datum van de opleiding. Een officieel attest, zoals voor bedrijfshulpverleners of de kinderopvang, kan ik niet geven. Deze opleiding volg je niet voor een papier, maar voor jezelf en je naasten.',
   },
   {
     v: 'Is dit de wettelijke opleiding tot bedrijfshulpverlener?',
@@ -89,7 +88,7 @@ const schema = [
       <h2 class="text-4xl sm:text-6xl" data-rijs>Kies een formule</h2>
       <ul class="mt-12 border-t-2 border-white">
         {opleidingen.map((o, i) => (
-          <li class="grid gap-3 border-b-2 border-white/40 py-7 sm:grid-cols-[1.4fr_1fr_auto] sm:items-center sm:gap-8" data-reveal style={`--delay:${i * 70}ms`} id={o.id}>
+          <li class="grid gap-3 border-b-2 border-white/40 py-7 lg:grid-cols-[minmax(0,1fr)_10rem_21rem] lg:items-center lg:gap-10" data-reveal style={`--delay:${i * 70}ms`} id={o.id}>
             <div>
               <h3 class="text-2xl font-black uppercase sm:text-3xl">{o.naam}</h3>
               <p class="mt-1 text-white/92">{o.voorWie}</p>
@@ -97,17 +96,17 @@ const schema = [
               {o.id === 'baby-kind' && <a href="/babyreanimatie-cursus" class="mt-2 inline-block font-bold underline">Meer over deze cursus</a>}
             </div>
             <p class="tabcijfers font-bold text-white/92">{o.duur} · max. {o.groep} deelnemers</p>
-            <p class="flex items-baseline gap-2 sm:justify-end">
-              <span class="tabcijfers text-4xl font-black">{euro(o.prijs)}</span>
+            <p class="grid grid-cols-[auto_auto] items-baseline justify-start gap-x-3 lg:grid-cols-[1fr_8.5rem]">
+              <span class="tabcijfers text-4xl font-black lg:text-right">{euro(o.prijs)}</span>
               <span class="text-xs text-white/92">per groep, excl. btw<br /><span class="tabcijfers">{euro(metBtw(o.prijs))}</span> incl. btw</span>
             </p>
           </li>
         ))}
       </ul>
       <p class="mt-6 max-w-[60ch] text-white/92" data-reveal>
-        Elke formule kost hetzelfde per uur: {euro(uurtarief)} excl. btw ({euro(metBtw(uurtarief))} incl.) voor een
-        groep tot {maxGroep}. Bedrijven betalen exclusief btw, clubs en particulieren inclusief btw. In elke prijs
-        zitten het materiaal, de QCPR-race, een deelnamebewijs per deelnemer en de verplaatsing tot {gratisKm} km.
+        Je betaalt per uur voor de hele groep, tot {maxGroep} personen: {euro(uurtarief)} excl. btw of
+        {euro(metBtw(uurtarief))} incl. btw. Een cursus van 3 uur kost dus {euro(3 * uurtarief)} excl. btw. Het materiaal en de
+        verplaatsing tot {gratisKm} km zitten erin. Een deelnamebewijs krijg je op aanvraag.
       </p>
     </div>
   </section>
@@ -140,7 +139,7 @@ const schema = [
       <div class="mt-12 grid border-t-2 border-white md:grid-cols-3">
         {[
           ['Kleine bedrijven en teams', 'Hangt er een AED aan de muur, dan wil je ook dat je mensen hem durven te gebruiken. Met een groep van zes oefent iedereen zelf, en na een jaar frissen we het op in twee uur.'],
-          ['Sportclubs en verenigingen', 'Een hartstilstand op het veld of in de kantine is geen zeldzaamheid. De clubsessie van tweeënhalf uur past voor of na een training, en de QCPR-race maakt er een groepsmoment van.'],
+          ['Sportclubs en verenigingen', 'Een hartstilstand op het veld of in de kantine is geen zeldzaamheid. De clubsessie van tweeënhalf uur past voor of na een training.'],
           ['Families en vrienden', 'Zes mensen rond de keukentafel, drie poppen op de vloer. Het is de meest gezellige manier om iets te leren dat je hopelijk nooit nodig hebt.'],
         ].map(([t, u], i) => (
           <div class:list={['border-b-2 border-white/35 py-7 md:border-b-0 md:pr-8', i > 0 && 'md:border-l-2 md:pl-8']} data-reveal style={`--delay:${i * 90}ms`}>
