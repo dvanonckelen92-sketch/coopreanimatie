@@ -3,7 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import SetFoto from '../components/SetFoto.astro';
 import CtaBand from '../components/CtaBand.astro';
-import { site, opleidingen, euro, metBtw, openSessiePrijs, maxGroep } from '../config/site';
+import { site, opleidingen, euro, metBtw, priveSessiePrijs, maxGroep } from '../config/site';
 
 const cursus = opleidingen.find((o) => o.id === 'baby-kind')!;
 
@@ -24,7 +24,7 @@ const schema = {
   provider: { '@id': `${site.url}/#organisatie` },
   offers: [
     { '@type': 'Offer', category: 'Paid', price: metBtw(cursus.prijs), priceCurrency: 'EUR', description: 'Per groep' },
-    { '@type': 'Offer', category: 'Paid', price: openSessiePrijs, priceCurrency: 'EUR', description: 'Open sessie, per persoon' },
+    { '@type': 'Offer', category: 'Paid', price: priveSessiePrijs, priceCurrency: 'EUR', description: 'Privésessie, alleen of als koppel, per persoon' },
   ],
   hasCourseInstance: { '@type': 'CourseInstance', courseMode: 'Onsite', courseWorkload: 'PT3H' },
 };
@@ -57,10 +57,10 @@ const schema = {
             <p class="mt-4 border-t-2 border-rood/25 pt-4">Bij jou thuis, in de kinderopvang of het clublokaal.</p>
           </div>
           <div class="paneel" data-reveal style="--delay:120ms">
-            <h3 class="text-2xl font-black uppercase">Open sessie</h3>
-            <p class="tabcijfers mt-4 text-5xl font-black">{euro(openSessiePrijs)}</p>
+            <h3 class="text-2xl font-black uppercase">Privésessie</h3>
+            <p class="tabcijfers mt-4 text-5xl font-black">{euro(priveSessiePrijs)}</p>
             <p class="mt-1 text-sm text-white/92">per persoon, incl. btw</p>
-            <p class="mt-4 border-t-2 border-white/35 pt-4 text-white/92">Op zaterdag, alleen of als koppel. Data volgen.</p>
+            <p class="mt-4 border-t-2 border-white/35 pt-4 text-white/92">Alleen of als koppel. De datum spreken we samen af.</p>
           </div>
         </div>
       </div>
@@ -120,5 +120,5 @@ const schema = {
     </div>
   </section>
 
-  <CtaBand titel="Klaar voor als het ooit moet." tekst="Stel een groep samen of vraag om op de hoogte gehouden te worden van de volgende open sessie." />
+  <CtaBand titel="Klaar voor als het ooit moet." tekst="Stel een groep samen of vraag een privésessie aan, alleen of met z’n tweeën." />
 </BaseLayout>

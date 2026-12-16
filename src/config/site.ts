@@ -152,15 +152,16 @@ export const opleidingen = [
 export const maxGroep = 6;
 
 /**
- * Open sessie baby- en kinderreanimatie, per persoon, incl. btw. Mag nooit
+ * Privésessie baby- en kinderreanimatie, alleen of als koppel, datum op
+ * aanvraag. Per persoon, incl. btw. Mag nooit
  * goedkoper zijn dan een plaats in een eigen groep van 6 (incl. btw).
  */
-export const openSessiePrijs = 75;
+export const priveSessiePrijs = 75;
 {
   const babyGroep = opleidingen.find((o) => o.id === 'baby-kind')!;
   const perPlaats = metBtw(babyGroep.prijs) / maxGroep;
-  if (openSessiePrijs < perPlaats) {
-    throw new Error(`Open sessie (${openSessiePrijs}) is goedkoper dan een plaats in een groep (${perPlaats.toFixed(2)}).`);
+  if (priveSessiePrijs < perPlaats) {
+    throw new Error(`Privésessie (${priveSessiePrijs}) is goedkoper dan een plaats in een groep (${perPlaats.toFixed(2)}).`);
   }
 }
 

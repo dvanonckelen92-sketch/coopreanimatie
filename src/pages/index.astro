@@ -6,7 +6,7 @@ import SetFoto from '../components/SetFoto.astro';
 import Hartslag from '../components/Hartslag.astro';
 import CtaBand from '../components/CtaBand.astro';
 import logo from '../assets/logo-wit.png';
-import { opleidingen, verhuur, verhuurWekenVooraf, euro, metBtw, maxGroep, openSessiePrijs } from '../config/site';
+import { opleidingen, verhuur, verhuurWekenVooraf, euro, metBtw, maxGroep, priveSessiePrijs } from '../config/site';
 
 const stappen = [
   {
@@ -194,7 +194,7 @@ const stappen = [
         ))}
       </ul>
       <p class="mt-6 text-white/92" data-reveal>
-        Alleen of met z’n tweeën? Open sessies baby- en kinderreanimatie op zaterdag, {euro(openSessiePrijs)} per persoon.
+        Alleen of met z’n tweeën? Vraag een privésessie baby- en kinderreanimatie aan, op een datum die jou past. {euro(priveSessiePrijs)} per persoon.
         <a href="/babyreanimatie-cursus" class="font-bold underline">Cursus babyreanimatie</a>
       </p>
 

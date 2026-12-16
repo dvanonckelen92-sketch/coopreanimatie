@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import { site, opleidingen, verhuur, verhuurWekenVooraf, euro, metBtw, uurtarief, openSessiePrijs, waarborg, leveringPrijs, gratisKm, kmPrijs, addressLine, maxGroep } from '../config/site';
+import { site, opleidingen, verhuur, verhuurWekenVooraf, euro, metBtw, uurtarief, priveSessiePrijs, waarborg, leveringPrijs, gratisKm, kmPrijs, addressLine, maxGroep } from '../config/site';
 
 export const GET: APIRoute = () => {
   const o = opleidingen
@@ -23,7 +23,7 @@ Op locatie bij de klant, in groepen van maximaal ${maxGroep}, op Laerdal QCPR-po
 Prijs: één uurtarief van ${euro(uurtarief)} excl. btw (${euro(metBtw(uurtarief))} incl. btw) voor een groep tot ${maxGroep}, dus de prijs hangt alleen af van het aantal uren. In elke formule komen volwassene, kind (peuter) en baby aan bod, met AED. De cursus baby- en kinderreanimatie legt de nadruk op baby's en peuters.
 
 ${o}
-- Open sessie baby- en kinderreanimatie: ${euro(openSessiePrijs)} per persoon incl. btw. Per persoon is nooit goedkoper dan een plaats in een eigen groep.
+- Privésessie baby- en kinderreanimatie, alleen of als koppel, datum op aanvraag: ${euro(priveSessiePrijs)} per persoon incl. btw. Per persoon is nooit goedkoper dan een plaats in een eigen groep.
 
 ## Verhuur
 
