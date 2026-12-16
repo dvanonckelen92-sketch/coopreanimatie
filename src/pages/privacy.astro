@@ -2,21 +2,85 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { site, addressLine, legalIdentity } from '../config/site';
 ---
-<BaseLayout title="Privacy" description="Hoe Coop Reanimatie omgaat met de gegevens die je via het aanvraagformulier doorgeeft." breadcrumb={[{ label: 'Privacy', href: '/privacy' }]}>
+<BaseLayout title="Privacyverklaring" description="Welke gegevens Coop Reanimatie bewaart als je een cursus of set aanvraagt, waarom, hoe lang, en welke rechten je hebt." breadcrumb={[{ label: 'Privacy', href: '/privacy' }]}>
   <section class="wit">
     <div class="wrap lees py-20 sm:py-28">
       <h1 class="text-5xl sm:text-7xl">Privacy</h1>
-      <p class="mt-6">Verantwoordelijke: {legalIdentity}, {addressLine}, ondernemingsnummer {site.company.enterpriseNumber}. Contact: <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>.</p>
-      <h2>Welke gegevens</h2>
-      <p>Alleen wat je zelf invult in het aanvraagformulier of meestuurt per mail: naam, contactgegevens en de details van je aanvraag. Na een opleiding bewaar ik de namen van de deelnemers om op aanvraag een deelnamebewijs te kunnen maken.</p>
-      <h2>Waarvoor</h2>
-      <p>Om je aanvraag te beantwoorden, een opleiding of verhuur te organiseren en te factureren. Niet voor reclame en nooit doorverkocht.</p>
+      <p class="mt-6">
+        Ik verzamel zo weinig mogelijk. Deze site heeft geen cookies, geen statistieken en geen
+        trackers. Gegevens krijg ik alleen als je ze zelf doorgeeft.
+      </p>
+
+      <h2>Wie is verantwoordelijk</h2>
+      <p>
+        {legalIdentity}, {addressLine}, ondernemingsnummer {site.company.enterpriseNumber}.
+        Vragen over je gegevens stuur je naar <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>.
+      </p>
+
+      <h2>Welke gegevens en waarom</h2>
+      <ul>
+        <li>
+          <strong>Je aanvraag.</strong> Wat je invult in het formulier of meestuurt per mail of
+          telefoon: naam, organisatie, e-mail, telefoon, gemeente en de details van je vraag. Ik
+          gebruik ze om je te antwoorden en een cursus of verhuur in te plannen. Grondslag: de
+          stappen voor een overeenkomst die je zelf vraagt.
+        </li>
+        <li>
+          <strong>Facturatie.</strong> Naam, adres en eventueel btw-nummer van wie betaalt. Grondslag:
+          de overeenkomst en mijn wettelijke boekhoudplicht.
+        </li>
+        <li>
+          <strong>Deelnemers aan een cursus.</strong> Alleen voornaam en naam, en dat alleen als je een
+          deelnamebewijs wil. Grondslag: de overeenkomst. Bij een groep met minderjarigen geeft de
+          organisator of een ouder die namen door.
+        </li>
+      </ul>
+      <p>
+        Ik vraag geen gezondheidsgegevens. Heb je een blessure of klacht waardoor je niet op de
+        grond kan oefenen, dan volstaat het dat je dat ter plaatse zegt. Ik noteer het niet.
+      </p>
+      <p>Ik gebruik je gegevens niet voor reclame en verkoop ze nooit door.</p>
+
+      <h2>Wie ze nog ziet</h2>
+      <ul>
+        <li>
+          <strong>Netlify</strong> host deze site en verwerkt het aanvraagformulier. Netlify is een
+          Amerikaans bedrijf. Het werkt voor mij als verwerker, met de standaardcontractbepalingen van
+          de Europese Commissie als waarborg voor de doorgifte buiten de EU. Zoals elke webserver houdt
+          Netlify een korte tijd technische logs bij, met onder meer je IP-adres, om de site veilig
+          te laten werken.
+        </li>
+        <li><strong>Mijn mailprovider</strong>, waar ik je aanvraag en mijn antwoord bewaar.</li>
+        <li><strong>Mijn boekhouder</strong>, alleen voor facturen.</li>
+      </ul>
+      <p>
+        Bij een verhuurde set zit een tablet met de QCPR-app. Wis na je sessie zelf de namen en
+        resultaten die je erin zette. Wat er nog op staat, wis ik bij de controle zonder het te
+        bekijken.
+      </p>
+
       <h2>Hoe lang</h2>
-      <p>Aanvragen die geen opdracht worden, verwijder ik na een jaar. Facturen bewaar ik zo lang als de wet vraagt.</p>
-      <h2>Formulieren en statistieken</h2>
-      <p>Het formulier wordt verwerkt door Netlify, waar deze site draait. Deze site plaatst geen cookies en gebruikt geen trackers.</p>
+      <ul>
+        <li>Aanvragen die geen cursus of verhuur worden: verwijderd na een jaar.</li>
+        <li>Namen van deelnemers: verwijderd een jaar na de cursus.</li>
+        <li>Facturen en wat erbij hoort: zo lang als de boekhoudwetgeving vraagt.</li>
+        <li>Formulierinzendingen bij Netlify: gewist zodra ik ze in mijn mail heb.</li>
+      </ul>
+
       <h2>Je rechten</h2>
-      <p>Je kan je gegevens altijd opvragen, laten verbeteren of laten wissen via mail. Klachten kan je richten aan de Gegevensbeschermingsautoriteit.</p>
+      <p>
+        Je kan je gegevens altijd opvragen, laten verbeteren of laten wissen, de verwerking laten
+        beperken, er bezwaar tegen maken of ze in een gangbaar formaat meekrijgen. Een mail volstaat.
+        Je krijgt binnen een maand antwoord. Gegevens die ik voor de boekhouding moet bewaren, kan
+        ik pas wissen als die termijn voorbij is.
+      </p>
+      <p>
+        Ben je niet tevreden over hoe ik met je gegevens omga, dan kan je een klacht indienen bij de
+        Gegevensbeschermingsautoriteit, Drukpersstraat 35, 1000 Brussel,
+        <a href="https://www.gegevensbeschermingsautoriteit.be" rel="nofollow">gegevensbeschermingsautoriteit.be</a>.
+      </p>
+
+      <p class="mt-10 text-sm">Laatst aangepast op {new Date(site.contentUpdated).toLocaleDateString('nl-BE', { day: 'numeric', month: 'long', year: 'numeric' })}. Zie ook de <a href="/voorwaarden">voorwaarden voor cursussen en verhuur</a>.</p>
     </div>
   </section>
 </BaseLayout>

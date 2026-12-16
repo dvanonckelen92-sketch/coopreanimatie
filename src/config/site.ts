@@ -169,7 +169,7 @@ export const kmPrijs = 0.4;
 
 /**
  * Verhuur, alle bedragen excl. btw. Op aanvraag: het materiaal wordt per
- * opdracht aangekocht of vrijgehouden, dus geen verhuur op korte termijn.
+ * opdracht aangekocht of vrijgehouden. Aanvraagtermijn is een richtlijn, geen harde regel.
  * Prijzen afgestemd op de markt (december 2026: losse QCPR-pop elders
  * €32,50 tot €50 per dag excl. btw).
  */
@@ -178,7 +178,7 @@ export const verhuur = [
   { wat: 'Losse QCPR-pop', detail: 'Volwassene, kind of baby', dag: 30, weekend: 45, week: 80 },
   { wat: 'Losse AED-trainer', detail: 'Oefentoestel zonder echte schok', dag: 25, weekend: 40, week: 70 },
 ];
-/** TE BEVESTIGEN: hoeveel weken vooraf een huur aangevraagd moet worden. */
+/** Richtlijn: hoeveel weken vooraf je een huur liefst aanvraagt. Korter kan als de set vrij is. */
 export const verhuurWekenVooraf = 3;
 export const waarborg = 200;
 export const leveringPrijs = 35;
@@ -193,3 +193,18 @@ export const ritten = { cursus: 2, verhuur: 4 } as const;
 export const voorbeeldKm = 40;
 export const kmToeslag = (afstand: number, aantalRitten: number) =>
   Math.round(Math.max(0, afstand - gratisKm) * aantalRitten * kmPrijs * 100) / 100;
+
+/**
+ * Voorwaarden voor cursussen en verhuur (pagina /voorwaarden).
+ * TE BEVESTIGEN: termijnen en percentages zijn voorstellen, nog niet door Dieter vastgelegd.
+ */
+export const voorwaarden = {
+  /** Kosteloos annuleren of verplaatsen tot zoveel dagen voor de datum. */
+  gratisAnnulerenDagen: 7,
+  /** Daarna, tot 2 dagen vooraf: dit deel van de prijs. */
+  laatAnnulerenDeel: 0.5,
+  /** Binnen zoveel dagen: de volledige prijs. */
+  volledigBinnenDagen: 2,
+  /** Betaaltermijn van een factuur. */
+  betaaltermijnDagen: 14,
+};

@@ -1,0 +1,143 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import {
+  site, addressLine, legalIdentity, euro, maxGroep, gratisKm, kmPrijs,
+  waarborg, reinigingBoete, verhuurWekenVooraf, voorwaarden as v,
+} from '../config/site';
+
+const procent = `${Math.round(v.laatAnnulerenDeel * 100)}%`;
+---
+<BaseLayout title="Voorwaarden cursussen en verhuur" description="De afspraken bij een reanimatiecursus of de huur van QCPR-poppen bij Coop Reanimatie: bevestiging, betaling, annuleren, waarborg, schade en hygiëne." breadcrumb={[{ label: 'Voorwaarden', href: '/voorwaarden' }]}>
+  <section class="wit">
+    <div class="wrap lees py-20 sm:py-28">
+      <h1 class="text-5xl sm:text-7xl">Voorwaarden</h1>
+      <p class="mt-6">
+        Dit zijn de afspraken als je een cursus boekt of een set huurt bij Coop Reanimatie. Ik hou
+        ze kort en in gewone taal. Staat er in je bevestiging per mail iets anders, dan geldt de
+        bevestiging.
+      </p>
+
+      <h2>Voor alles</h2>
+      <ul>
+        <li>
+          Coop Reanimatie is een handelsnaam van {legalIdentity}, {addressLine}, ondernemingsnummer
+          {site.company.enterpriseNumber}.
+        </li>
+        <li>
+          Een boeking is pas vast als je mijn bevestiging per mail hebt, met de datum, de plaats en de
+          prijs. Tot dan is een aanvraag vrijblijvend, voor jou en voor mij.
+        </li>
+        <li>
+          De prijzen op de site gelden op het moment van je aanvraag. Bedrijven krijgen de prijs
+          excl. btw, particulieren en verenigingen zien ook de prijs incl. btw.
+        </li>
+        <li>
+          Verplaatsing tot {gratisKm} km vanuit Gingelom zit in de prijs. Daarboven reken ik
+          {' '}{euro(kmPrijs)} per km boven die {gratisKm} km, voor elke rit. Je kent dat bedrag vooraf.
+        </li>
+        <li>Je krijgt een factuur, te betalen binnen {v.betaaltermijnDagen} dagen.</li>
+      </ul>
+
+      <h2>Annuleren of verplaatsen</h2>
+      <ul>
+        <li>Tot {v.gratisAnnulerenDagen} dagen voor de datum: kosteloos, of we zoeken een nieuwe datum.</li>
+        <li>Later, tot {v.volledigBinnenDagen} dagen vooraf: je betaalt {procent} van de prijs.</li>
+        <li>Minder dan {v.volledigBinnenDagen} dagen vooraf: je betaalt de volledige prijs.</li>
+        <li>
+          Ziekte, een ongeval of iets anders dat je niet in de hand hebt? Laat het zo snel mogelijk weten,
+          dan verplaatsen we kosteloos.
+        </li>
+        <li>
+          Moet ik zelf annuleren, door ziekte of overmacht, dan stel ik een nieuwe datum voor. Past die
+          niet, dan krijg je alles terug wat je al betaalde.
+        </li>
+      </ul>
+
+      <h3>Herroepingsrecht voor particulieren</h3>
+      <p>
+        Boek je als particulier per mail, telefoon of via de site, dan mag je binnen 14 dagen na mijn
+        bevestiging zonder reden afzien van de boeking. Een mail volstaat. Valt de cursus of huur binnen
+        die 14 dagen en vraag je zelf om dan al te starten, dan betaal je bij herroeping alleen voor wat
+        al geleverd is. Na de cursus of de huur vervalt het herroepingsrecht.
+      </p>
+
+      <h2>Cursussen</h2>
+      <ul>
+        <li>Een groep telt maximaal {maxGroep} deelnemers, zodat iedereen genoeg tijd op de pop krijgt.</li>
+        <li>
+          De opdrachtgever zorgt voor een ruimte waar de groep op de grond kan oefenen, met wat plaats
+          rond elke pop. Al het oefenmateriaal breng ik mee.
+        </li>
+        <li>
+          Reanimeren oefenen is fysiek: je zit op je knieën en duwt met je hele bovenlichaam. Heb je last
+          van je rug, knieën, polsen of iets anders, of ben je zwanger, zeg het dan bij de start. Je oefent
+          dan op je eigen manier of kijkt mee. Je doet nooit meer dan je zelf wil.
+        </li>
+        <li>Beademen oefen je alleen als je dat wil. Tussen twee deelnemers ontsmetten we het gezicht van de pop, en na elke cursus krijgt elke pop een nieuwe wegwerp-luchtweg.</li>
+        <li>
+          Op aanvraag krijg je een deelnamebewijs met de inhoud en de datum. Dat is geen officieel attest
+          of brevet.
+        </li>
+        <li>
+          Een cursus leert je wat je kan doen bij een hartstilstand. Hij geeft geen garantie op een
+          bepaalde afloop in een echte noodsituatie.
+        </li>
+      </ul>
+
+      <h2>Verhuur</h2>
+      <ul>
+        <li>
+          Verhuur gebeurt op aanvraag. Vraag het liefst {verhuurWekenVooraf} weken vooraf; korter kan als de
+          set vrij is. De huurperiode spreken we samen af en staat in de bevestiging.
+        </li>
+        <li>
+          Bij de levering betaal je een waarborg van {euro(waarborg)} per set. Je krijgt hem terug na de
+          controle bij de ophaling, verminderd met eventuele kosten hieronder.
+        </li>
+        <li>
+          Bij de levering kijken we samen na of alles er is en werkt. Van de levering tot de ophaling
+          ben jij verantwoordelijk voor de set.
+        </li>
+        <li>
+          Het materiaal is alleen om te oefenen. De AED-trainer geeft geen schok en mag nooit bij een echt
+          slachtoffer gebruikt worden. Je verhuurt of leent de set niet door aan anderen.
+        </li>
+        <li>
+          Gebruik voor elke sessie een nieuwe wegwerp-luchtweg; die krijg je mee. Ontsmet na gebruik de
+          gezichten van de poppen. Komt de set vuil terug, dan reken ik {euro(reinigingBoete)} voor de
+          reiniging.
+        </li>
+        <li>
+          Schade die verder gaat dan normaal gebruik, of een onderdeel dat ontbreekt, betaal je tegen de
+          vervangprijs van dat onderdeel. Ik laat je eerst zien wat er mis is.
+        </li>
+        <li>
+          Kan ik de set niet ophalen op het afgesproken moment omdat hij er niet is, dan reken ik een
+          extra dag huur per begonnen dag.
+        </li>
+        <li>
+          Wis na je sessie de namen en resultaten in de QCPR-app op de tablet. Wat er nog op staat, wis ik
+          bij de controle.
+        </li>
+      </ul>
+
+      <h2>Aansprakelijkheid</h2>
+      <p>
+        Ik doe mijn werk zorgvuldig en met materiaal dat in orde is. Ben ik toch aansprakelijk voor
+        schade, dan is dat beperkt tot het bedrag van de opdracht. Die beperking geldt niet bij opzet,
+        een zware fout of lichamelijk letsel door mijn fout.
+      </p>
+
+      <h2>Een probleem?</h2>
+      <p>
+        Bel of mail me eerst: <a href={`tel:${site.contact.phoneHref}`}>{site.contact.phone}</a> of
+        {' '}<a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>. Raken we er samen niet uit,
+        dan kan je als particulier gratis terecht bij de
+        {' '}<a href="https://consumentenombudsdienst.be" rel="nofollow">Consumentenombudsdienst</a>.
+        Op deze voorwaarden is het Belgisch recht van toepassing.
+      </p>
+
+      <p class="mt-10 text-sm">Laatst aangepast op {new Date(site.contentUpdated).toLocaleDateString('nl-BE', { day: 'numeric', month: 'long', year: 'numeric' })}. Hoe ik met je gegevens omga, lees je in de <a href="/privacy">privacyverklaring</a>.</p>
+    </div>
+  </section>
+</BaseLayout>

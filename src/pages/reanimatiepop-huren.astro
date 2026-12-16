@@ -15,7 +15,7 @@ const inSet = [
 ];
 
 const verloop = [
-  ['Aanvraag', `Laat minstens ${verhuurWekenVooraf} weken vooraf weten welke dag of welk weekend je de set nodig hebt. Je krijgt een bevestiging zodra de datum zeker is.`],
+  ['Aanvraag', `Laat liefst ${verhuurWekenVooraf} weken vooraf weten welke dag of welk weekend je de set nodig hebt. Je krijgt een bevestiging zodra de datum zeker is.`],
   ['Levering', `Ik breng de set en zet hem klaar, of je haalt hem gratis op in Gingelom.`],
   ['Lesgeven', 'De app werkt meteen. Bij twijfel krijg je een korte uitleg ter plaatse.'],
   ['Terug', 'Ik haal op, controleer en je krijgt je waarborg terug.'],
@@ -48,7 +48,7 @@ const schema = {
 >
   <PageHero
     titel="Reanimatiepop en AED-trainer huren"
-    intro={`Geef je zelf les, of organiseer je een EHBO-avond, een opleidingsdag of een sensibiliseringsactie? Huur een volledige set Laerdal QCPR-poppen voor volwassene, kind en baby, met een AED-trainer. Verhuur gebeurt op aanvraag: je vraagt de set minstens ${verhuurWekenVooraf} weken vooraf aan, en ik lever, zet klaar en haal weer op.`}
+    intro={`Geef je zelf les, of organiseer je een EHBO-avond, een opleidingsdag of een sensibiliseringsactie? Huur een volledige set Laerdal QCPR-poppen voor volwassene, kind en baby, met een AED-trainer. Verhuur gebeurt op aanvraag: je vraagt de set liefst ${verhuurWekenVooraf} weken vooraf aan, en ik lever, zet klaar en haal weer op.`}
   />
 
   <!-- Set -->
@@ -80,7 +80,7 @@ const schema = {
     <div class="wrap py-24 sm:py-32">
       <div class="grid gap-6 lg:grid-cols-2 lg:items-end">
         <h2 class="text-[2.5rem] sm:text-7xl" data-rijs>Huurprijzen</h2>
-        <p class="text-lg" data-reveal>Alle prijzen exclusief btw. Een weekend loopt van vrijdag tot maandag. Verhuur op aanvraag, minstens {verhuurWekenVooraf} weken vooraf.</p>
+        <p class="text-lg" data-reveal>Alle prijzen exclusief btw. Een weekend loopt meestal van vrijdag tot maandag. Verhuur op aanvraag, liefst {verhuurWekenVooraf} weken vooraf; korter kan als de set vrij is.</p>
       </div>
 
       <div class="mt-12 border-t-2 border-rood sm:hidden">
@@ -134,7 +134,7 @@ const schema = {
           ['Waarborg', `${euro(waarborg)} per set, terug na controle.`],
           ['Levering en ophaling', `${euro(leveringPrijs)} samen, als je binnen ${gratisKm} km van Gingelom woont. Woon je verder, dan komt er ${euro(kmPrijs)} bij per km boven die ${gratisKm} km, voor elke rit: heen en terug bij de levering en bij de ophaling. Op ${voorbeeldKm} km betaal je dus ${euro(leveringPrijs)} + ${voorbeeldKm - gratisKm} × ${ritten.verhuur} × ${euro(kmPrijs)} = ${euro(leveringPrijs + kmToeslag(voorbeeldKm, ritten.verhuur))}. Zelf ophalen in Gingelom is gratis.`],
           ['Hygiëne', `In elke pop zit een wegwerp-luchtweg: het zakje waarin cursisten beademen. Voor elke sessie krijg je een nieuwe mee, dat zit in de prijs. Ontsmet na gebruik de gezichten van de poppen. Breng je een pop niet gereinigd terug, dan reken ik ${euro(reinigingBoete)} per pop voor de reiniging.`],
-          ['Schade', 'Schade of verlies betaal je tegen de vervangprijs van het onderdeel. Alles staat in het huurcontract.'],
+          ['Schade', 'Schade of verlies betaal je tegen de vervangprijs van het onderdeel. Alles staat in de voorwaarden op deze site.'],
         ].map(([t, u], i) => (
           <div class="border-b-2 border-rood/25 py-5" data-reveal style={`--delay:${i * 70}ms`}>
             <dt class="text-xl font-black uppercase">{t}</dt>
@@ -167,5 +167,5 @@ const schema = {
     </div>
   </section>
 
-  <CtaBand titel="Set nodig op een bepaalde datum?" tekst={`Laat minstens ${verhuurWekenVooraf} weken vooraf weten wanneer en waar. Je krijgt een bevestiging en het huurcontract zodra de datum vastligt.`} />
+  <CtaBand titel="Set nodig op een bepaalde datum?" tekst={`Laat liefst ${verhuurWekenVooraf} weken vooraf weten wanneer en waar. Je krijgt een bevestiging zodra de datum vastligt.`} />
 </BaseLayout>

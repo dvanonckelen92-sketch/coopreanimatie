@@ -52,6 +52,7 @@
   .lees h2 { @apply mt-14 mb-5 text-3xl sm:text-5xl; }
   .lees h3 { @apply mt-8 mb-2 text-xl; }
   .lees a { @apply font-bold underline; }
+  .lees ul { @apply mb-5 max-w-[68ch] list-disc space-y-3 pl-6 text-lg leading-relaxed marker:text-rood; }
 
   /* Knoppen: witte pillen. Vol = actief/primair, omlijnd = secundair. */
   .knop {

@@ -27,7 +27,7 @@ ${o}
 
 ## Verhuur
 
-Verhuur op aanvraag: minstens ${verhuurWekenVooraf} weken vooraf aanvragen. Geen verhuur op korte termijn.
+Verhuur op aanvraag: liefst ${verhuurWekenVooraf} weken vooraf aanvragen. Korter kan als de set vrij is.
 
 ${v}
 

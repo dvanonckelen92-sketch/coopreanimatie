@@ -5,3 +5,6 @@ dist/
 .env
 .indexnow-state.json
 video/out/
+
+# Werkbestanden van de impeccable design-skill (keuzes, mockups)
+.impeccable/
