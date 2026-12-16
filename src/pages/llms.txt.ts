@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import { site, opleidingen, verhuur, euro, metBtw, uurtarief, openSessiePrijs, waarborg, leveringPrijs, gratisKm, kmPrijs, addressLine, maxGroep } from '../config/site';
+import { site, opleidingen, verhuur, verhuurWekenVooraf, euro, metBtw, uurtarief, openSessiePrijs, waarborg, leveringPrijs, gratisKm, kmPrijs, addressLine, maxGroep } from '../config/site';
 
 export const GET: APIRoute = () => {
   const o = opleidingen
@@ -26,6 +26,8 @@ ${o}
 - Open sessie baby- en kinderreanimatie: ${euro(openSessiePrijs)} per persoon incl. btw. Per persoon is nooit goedkoper dan een plaats in een eigen groep.
 
 ## Verhuur
+
+Verhuur op aanvraag: minstens ${verhuurWekenVooraf} weken vooraf aanvragen. Geen verhuur op korte termijn.
 
 ${v}
 

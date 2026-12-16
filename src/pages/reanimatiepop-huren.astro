@@ -3,7 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import SetFoto from '../components/SetFoto.astro';
 import CtaBand from '../components/CtaBand.astro';
-import { site, verhuur, euro, metBtw, waarborg, leveringPrijs, gratisKm, kmPrijs, reinigingBoete, ritten, voorbeeldKm, kmToeslag } from '../config/site';
+import { site, verhuur, verhuurWekenVooraf, euro, metBtw, waarborg, leveringPrijs, gratisKm, kmPrijs, reinigingBoete, ritten, voorbeeldKm, kmToeslag } from '../config/site';
 
 const inSet = [
   'Little Anne QCPR (volwassene)',
@@ -15,7 +15,7 @@ const inSet = [
 ];
 
 const verloop = [
-  ['Reserveer', 'Laat weten welke dag of welk weekend je de set nodig hebt.'],
+  ['Aanvraag', `Laat minstens ${verhuurWekenVooraf} weken vooraf weten welke dag of welk weekend je de set nodig hebt. Je krijgt een bevestiging zodra de datum zeker is.`],
   ['Levering', `Ik breng de set en zet hem klaar, of je haalt hem gratis op in Gingelom.`],
   ['Lesgeven', 'De app werkt meteen. Bij twijfel krijg je een korte uitleg ter plaatse.'],
   ['Terug', 'Ik haal op, controleer en je krijgt je waarborg terug.'],
@@ -42,13 +42,13 @@ const schema = {
 
 <BaseLayout
   title="Reanimatiepop en AED-trainer huren"
-  description={`Huur Laerdal QCPR-poppen (volwassene, kind, baby) en een AED-trainer. Familieset vanaf ${euro(verhuur[0].dag)} per dag, geleverd en klaargezet in Sint-Truiden, Gingelom en Heers.`}
+  description={`Huur Laerdal QCPR-poppen (volwassene, kind, baby) en een AED-trainer. Op aanvraag, familieset vanaf ${euro(verhuur[0].dag)} per dag, geleverd en klaargezet in Sint-Truiden, Gingelom en Heers.`}
   breadcrumb={[{ label: 'Reanimatiepop huren', href: '/reanimatiepop-huren' }]}
   schema={schema}
 >
   <PageHero
     titel="Reanimatiepop en AED-trainer huren"
-    intro="Geef je zelf les, of organiseer je een EHBO-avond, een opleidingsdag of een sensibiliseringsactie? Huur een volledige set Laerdal QCPR-poppen voor volwassene, kind en baby, met een AED-trainer. Geleverd, klaargezet en weer opgehaald."
+    intro={`Geef je zelf les, of organiseer je een EHBO-avond, een opleidingsdag of een sensibiliseringsactie? Huur een volledige set Laerdal QCPR-poppen voor volwassene, kind en baby, met een AED-trainer. Verhuur gebeurt op aanvraag: je vraagt de set minstens ${verhuurWekenVooraf} weken vooraf aan, en ik lever, zet klaar en haal weer op.`}
   />
 
   <!-- Set -->
@@ -80,7 +80,7 @@ const schema = {
     <div class="wrap py-24 sm:py-32">
       <div class="grid gap-6 lg:grid-cols-2 lg:items-end">
         <h2 class="text-[2.5rem] sm:text-7xl" data-rijs>Huurprijzen</h2>
-        <p class="text-lg" data-reveal>Alle prijzen exclusief btw. Een weekend loopt van vrijdag tot maandag.</p>
+        <p class="text-lg" data-reveal>Alle prijzen exclusief btw. Een weekend loopt van vrijdag tot maandag. Verhuur op aanvraag, minstens {verhuurWekenVooraf} weken vooraf.</p>
       </div>
 
       <div class="mt-12 border-t-2 border-rood sm:hidden">
@@ -167,5 +167,5 @@ const schema = {
     </div>
   </section>
 
-  <CtaBand titel="Set nodig op een bepaalde datum?" tekst="Laat weten wanneer en waar. Je krijgt snel een bevestiging en het huurcontract." />
+  <CtaBand titel="Set nodig op een bepaalde datum?" tekst={`Laat minstens ${verhuurWekenVooraf} weken vooraf weten wanneer en waar. Je krijgt een bevestiging en het huurcontract zodra de datum vastligt.`} />
 </BaseLayout>

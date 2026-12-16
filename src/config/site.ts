@@ -167,12 +167,19 @@ export const openSessiePrijs = 75;
 export const gratisKm = 25;
 export const kmPrijs = 0.4;
 
-/** Verhuur, alle bedragen excl. btw. */
+/**
+ * Verhuur, alle bedragen excl. btw. Op aanvraag: het materiaal wordt per
+ * opdracht aangekocht of vrijgehouden, dus geen verhuur op korte termijn.
+ * Prijzen afgestemd op de markt (december 2026: losse QCPR-pop elders
+ * €32,50 tot €50 per dag excl. btw).
+ */
 export const verhuur = [
-  { wat: 'Familieset', detail: 'Volwassen, kind- en baby-QCPR-pop, 1 AED-trainer en een tablet met de QCPR-app', dag: 65, weekend: 95, week: 165 },
-  { wat: 'Losse QCPR-pop', detail: 'Volwassene, kind of baby', dag: 15, weekend: 25, week: 45 },
-  { wat: 'Losse AED-trainer', detail: 'Oefentoestel zonder echte schok', dag: 15, weekend: 25, week: 45 },
+  { wat: 'Familieset', detail: 'Volwassen, kind- en baby-QCPR-pop, 1 AED-trainer en een tablet met de QCPR-app', dag: 95, weekend: 140, week: 240 },
+  { wat: 'Losse QCPR-pop', detail: 'Volwassene, kind of baby', dag: 30, weekend: 45, week: 80 },
+  { wat: 'Losse AED-trainer', detail: 'Oefentoestel zonder echte schok', dag: 25, weekend: 40, week: 70 },
 ];
+/** TE BEVESTIGEN: hoeveel weken vooraf een huur aangevraagd moet worden. */
+export const verhuurWekenVooraf = 3;
 export const waarborg = 200;
 export const leveringPrijs = 35;
 export const reinigingBoete = 25;

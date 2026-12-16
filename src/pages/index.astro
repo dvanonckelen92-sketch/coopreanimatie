@@ -6,7 +6,7 @@ import SetFoto from '../components/SetFoto.astro';
 import Hartslag from '../components/Hartslag.astro';
 import CtaBand from '../components/CtaBand.astro';
 import logo from '../assets/logo-wit.png';
-import { opleidingen, verhuur, euro, metBtw, maxGroep, openSessiePrijs } from '../config/site';
+import { opleidingen, verhuur, verhuurWekenVooraf, euro, metBtw, maxGroep, openSessiePrijs } from '../config/site';
 
 const stappen = [
   {
@@ -202,8 +202,8 @@ const stappen = [
         <div>
           <h3 class="text-4xl sm:text-5xl">Zelf lesgeven? Huur de set.</h3>
           <p class="mt-5 max-w-[46ch] text-lg leading-relaxed text-white/92">
-            Drie QCPR-poppen, een AED-trainer en een tablet met de app. Geleverd, klaargezet en
-            weer opgehaald. Verse luchtwegen per sessie zitten in de prijs.
+            Drie QCPR-poppen, een AED-trainer en een tablet met de app. Op aanvraag, minstens
+            {verhuurWekenVooraf} weken vooraf. Geleverd, klaargezet en weer opgehaald. Verse luchtwegen per sessie zitten in de prijs.
           </p>
           <a href="/reanimatiepop-huren" class="knop knop-vol glans mt-8">Bekijk de huurprijzen</a>
         </div>
@@ -214,7 +214,7 @@ const stappen = [
               <dd class="tabcijfers mt-1 text-3xl font-black sm:text-4xl">{euro(verhuur[0][p])}</dd>
             </div>
           ))}
-          <p class="col-span-3 mt-3 text-xs text-white/92">Familieset, excl. btw</p>
+          <p class="col-span-3 mt-3 text-xs text-white/92">Familieset, excl. btw, op aanvraag</p>
         </dl>
       </div>
     </div>
