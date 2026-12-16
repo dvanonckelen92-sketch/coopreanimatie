@@ -1,0 +1,171 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import SetFoto from '../components/SetFoto.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { site, verhuur, euro, metBtw, waarborg, leveringPrijs, gratisKm, kmPrijs, reinigingBoete, ritten, voorbeeldKm, kmToeslag } from '../config/site';
+
+const inSet = [
+  'Little Anne QCPR (volwassene)',
+  'Little Junior QCPR (kind)',
+  'Little Baby QCPR (baby)',
+  '1 AED-trainer met oefenelektroden',
+  'Tablet met de QCPR-app, die alle poppen tegelijk volgt',
+  'Trolley, oefenmatten en verse luchtwegen per sessie',
+];
+
+const verloop = [
+  ['Reserveer', 'Laat weten welke dag of welk weekend je de set nodig hebt.'],
+  ['Levering', `Ik breng de set en zet hem klaar, of je haalt hem gratis op in Gingelom.`],
+  ['Lesgeven', 'De app werkt meteen. Bij twijfel krijg je een korte uitleg ter plaatse.'],
+  ['Terug', 'Ik haal op, controleer en je krijgt je waarborg terug.'],
+];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: 'Verhuur Laerdal QCPR-reanimatiepoppen en AED-trainer',
+  serviceType: 'Verhuur reanimatiemateriaal',
+  provider: { '@id': `${site.url}/#organisatie` },
+  areaServed: site.werkgebied.map((g) => ({ '@type': 'City', name: g.naam })),
+  offers: verhuur.flatMap((v) =>
+    (['dag', 'weekend', 'week'] as const).map((p) => ({
+      '@type': 'Offer',
+      name: `${v.wat}, per ${p}`,
+      price: v[p],
+      priceCurrency: 'EUR',
+      priceSpecification: { '@type': 'UnitPriceSpecification', price: v[p], priceCurrency: 'EUR', valueAddedTaxIncluded: false },
+    }))
+  ),
+};
+---
+
+<BaseLayout
+  title="Reanimatiepop en AED-trainer huren"
+  description={`Huur Laerdal QCPR-poppen (volwassene, kind, baby) en een AED-trainer. Familieset vanaf ${euro(verhuur[0].dag)} per dag, geleverd en klaargezet in Sint-Truiden, Gingelom en Heers.`}
+  breadcrumb={[{ label: 'Reanimatiepop huren', href: '/reanimatiepop-huren' }]}
+  schema={schema}
+>
+  <PageHero
+    titel="Reanimatiepop en AED-trainer huren"
+    intro="Geef je zelf les, of organiseer je een EHBO-avond, een opleidingsdag of een sensibiliseringsactie? Huur een volledige set Laerdal QCPR-poppen voor volwassene, kind en baby, met een AED-trainer. Geleverd, klaargezet en weer opgehaald."
+  />
+
+  <!-- Set -->
+  <section>
+    <div class="wrap grid items-center gap-14 pt-8 pb-24 sm:pb-32 lg:grid-cols-2">
+      <div data-reveal>
+        <SetFoto metAed />
+      </div>
+      <div>
+        <h2 class="text-4xl sm:text-6xl" data-rijs>Wat zit er in de familieset?</h2>
+        <ul class="mt-8 border-t-2 border-white">
+          {inSet.map((x, i) => (
+            <li class="flex gap-4 border-b-2 border-white/35 py-3.5 text-lg" data-reveal style={`--delay:${i * 50}ms`}>
+              <svg class="mt-1 h-5 w-5 shrink-0" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10.5l4 4 8-9" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              {x}
+            </li>
+          ))}
+        </ul>
+        <p class="mt-6 max-w-[56ch] text-white/92" data-reveal>
+          QCPR betekent dat elke pop meet hoe diep, hoe snel en hoe volledig je duwt. De cursisten
+          zien dat live op de tablet, en jij ziet wie nog moet bijsturen.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Prijzen -->
+  <section class="wit">
+    <div class="wrap py-24 sm:py-32">
+      <div class="grid gap-6 lg:grid-cols-2 lg:items-end">
+        <h2 class="text-[2.5rem] sm:text-7xl" data-rijs>Huurprijzen</h2>
+        <p class="text-lg" data-reveal>Alle prijzen exclusief btw. Een weekend loopt van vrijdag tot maandag.</p>
+      </div>
+
+      <div class="mt-12 border-t-2 border-rood sm:hidden">
+        {verhuur.map((v) => (
+          <div class="border-b-2 border-rood/25 py-6">
+            <p class="text-xl font-black uppercase">{v.wat}</p>
+            <p class="text-sm">{v.detail}</p>
+            <dl class="mt-4 grid grid-cols-3">
+              {(['dag', 'weekend', 'week'] as const).map((p, j) => (
+                <div class:list={[j > 0 && 'border-l-2 border-rood/25 pl-3']}>
+                  <dt class="text-[0.7rem] font-black uppercase tracking-[0.12em]">{p}</dt>
+                  <dd class="tabcijfers text-2xl font-black">{euro(v[p])}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        ))}
+      </div>
+
+      <div class="mt-12 hidden sm:block" data-reveal>
+        <table class="w-full border-collapse text-left">
+          <thead>
+            <tr class="border-b-2 border-rood text-xs uppercase tracking-[0.14em]">
+              <th class="pb-4 font-black">Wat</th>
+              <th class="pb-4 text-right font-black">Dag</th>
+              <th class="pb-4 text-right font-black">Weekend</th>
+              <th class="pb-4 text-right font-black">Week</th>
+            </tr>
+          </thead>
+          <tbody>
+            {verhuur.map((v) => (
+              <tr class="border-b-2 border-rood/25">
+                <td class="py-6 pr-4">
+                  <span class="block text-2xl font-black uppercase">{v.wat}</span>
+                  <span class="text-sm">{v.detail}</span>
+                </td>
+                {(['dag', 'weekend', 'week'] as const).map((p) => (
+                  <td class="py-6 text-right">
+                    <span class="tabcijfers text-3xl font-black">{euro(v[p])}</span>
+                    <span class="tabcijfers block text-xs">{euro(metBtw(v[p]))} incl.</span>
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <dl class="mt-16 grid gap-x-10 border-t-2 border-rood sm:grid-cols-2">
+        {[
+          ['Waarborg', `${euro(waarborg)} per set, terug na controle.`],
+          ['Levering en ophaling', `${euro(leveringPrijs)} samen, als je binnen ${gratisKm} km van Gingelom woont. Woon je verder, dan komt er ${euro(kmPrijs)} bij per km boven die ${gratisKm} km, voor elke rit: heen en terug bij de levering en bij de ophaling. Op ${voorbeeldKm} km betaal je dus ${euro(leveringPrijs)} + ${voorbeeldKm - gratisKm} × ${ritten.verhuur} × ${euro(kmPrijs)} = ${euro(leveringPrijs + kmToeslag(voorbeeldKm, ritten.verhuur))}. Zelf ophalen in Gingelom is gratis.`],
+          ['Hygiëne', `In elke pop zit een wegwerp-luchtweg: het zakje waarin cursisten beademen. Voor elke sessie krijg je een nieuwe mee, dat zit in de prijs. Ontsmet na gebruik de gezichten van de poppen. Breng je een pop niet gereinigd terug, dan reken ik ${euro(reinigingBoete)} per pop voor de reiniging.`],
+          ['Schade', 'Schade of verlies betaal je tegen de vervangprijs van het onderdeel. Alles staat in het huurcontract.'],
+        ].map(([t, u], i) => (
+          <div class="border-b-2 border-rood/25 py-5" data-reveal style={`--delay:${i * 70}ms`}>
+            <dt class="text-xl font-black uppercase">{t}</dt>
+            <dd class="mt-1">{u}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <!-- Verloop -->
+  <section>
+    <div class="wrap py-24 sm:py-32">
+      <h2 class="text-5xl sm:text-7xl" data-rijs>Zo verloopt een huur</h2>
+      <ol class="mt-14 grid border-t-2 border-white md:grid-cols-4">
+        {verloop.map(([t, u], i) => (
+          <li class:list={['border-b-2 border-white/35 py-7 md:border-b-0 md:pr-6', i > 0 && 'md:border-l-2 md:pl-6']} data-reveal style={`--delay:${i * 110}ms`}>
+            <span class="tabcijfers text-5xl font-black text-white/70">{i + 1}</span>
+            <h3 class="mt-3 text-2xl font-black uppercase">{t}</h3>
+            <p class="mt-2 text-white/92">{u}</p>
+          </li>
+        ))}
+      </ol>
+      <p class="mt-14 max-w-[64ch] text-lg leading-relaxed text-white/92" data-reveal>
+        <strong class="text-white">Liever dat ik de les geef?</strong> Dan is een
+        <a class="font-bold underline" href="/reanimatiecursus">reanimatiecursus op locatie</a> vaak de eenvoudigste keuze: het
+        materiaal zit er dan gewoon bij. Voor ouders en kinderbegeleiders is er de
+        <a class="font-bold underline" href="/babyreanimatie-cursus">cursus baby- en kinderreanimatie</a>.
+      </p>
+    </div>
+  </section>
+
+  <CtaBand titel="Set nodig op een bepaalde datum?" tekst="Laat weten wanneer en waar. Je krijgt snel een bevestiging en het huurcontract." />
+</BaseLayout>

@@ -1,0 +1,19 @@
+---
+interface Props { titel?: string; tekst?: string; }
+const {
+  titel = 'Leer het in drie uur.',
+  tekst = 'Kies een datum die past, ook ’s avonds of in het weekend. Ik kom naar je toe met alle materiaal.',
+} = Astro.props;
+---
+<section class="wit">
+  <div class="wrap grid gap-10 py-24 lg:grid-cols-[1.4fr_1fr] lg:items-end">
+    <h2 class="text-5xl sm:text-7xl" data-rijs>{titel}</h2>
+    <div data-reveal style="--delay:120ms">
+      <p class="text-lg leading-relaxed">{tekst}</p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="/contact" class="knop knop-vol glans">Vraag een datum aan</a>
+        <a href="/reanimatiepop-huren" class="knop knop-lijn">Of huur de set</a>
+      </div>
+    </div>
+  </div>
+</section>

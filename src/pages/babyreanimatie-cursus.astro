@@ -1,0 +1,119 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import SetFoto from '../components/SetFoto.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { site, opleidingen, euro, metBtw, openSessiePrijs, maxGroep } from '../config/site';
+
+const cursus = opleidingen.find((o) => o.id === 'baby-kind')!;
+
+const leer = [
+  ['Herkennen', 'Hoe zie je dat een baby of kind niet normaal ademt, en wanneer bel je 112?'],
+  ['Beademen', 'Bij kinderen is beademing extra belangrijk. Je oefent het op de Little Baby en Little Junior.'],
+  ['Hartmassage', 'Met twee duimen bij een baby, met één of twee handen bij een kind. De pop toont of je diep genoeg duwt.'],
+  ['Verslikking', 'Wat je doet als een kind zich verslikt en niet meer kan hoesten of ademen.'],
+  ['AED bij kinderen', 'Ook bij een kind mag en moet je een AED gebruiken. Je leert hoe.'],
+];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Course',
+  name: 'Cursus baby- en kinderreanimatie',
+  description: `Baby- en kinderreanimatie op Laerdal QCPR-poppen, ${cursus.duur}, maximaal ${maxGroep} deelnemers. Voor ouders, grootouders, onthaalouders en jeugdclubs.`,
+  inLanguage: 'nl-BE',
+  provider: { '@id': `${site.url}/#organisatie` },
+  offers: [
+    { '@type': 'Offer', category: 'Paid', price: metBtw(cursus.prijs), priceCurrency: 'EUR', description: 'Per groep' },
+    { '@type': 'Offer', category: 'Paid', price: openSessiePrijs, priceCurrency: 'EUR', description: 'Open sessie, per persoon' },
+  ],
+  hasCourseInstance: { '@type': 'CourseInstance', courseMode: 'Onsite', courseWorkload: 'PT3H' },
+};
+---
+
+<BaseLayout
+  title="Cursus baby- en kinderreanimatie"
+  description={`Leer een baby of kind reanimeren op QCPR-poppen, in groepjes van max. ${maxGroep}. Voor ouders, grootouders en onthaalouders in Sint-Truiden, Gingelom en Heers.`}
+  breadcrumb={[{ label: 'Baby- en kinderreanimatie', href: '/babyreanimatie-cursus' }]}
+  schema={schema}
+>
+  <PageHero
+    titel="Cursus baby- en kinderreanimatie"
+    intro="Een baby reanimeer je anders dan een volwassene. Andere handen, andere diepte, en beademen is belangrijker. In drie uur oefen je het op een echte Little Baby en Little Junior QCPR, tot je het zonder nadenken kan."
+  />
+
+  <!-- Deelnemen -->
+  <section>
+    <div class="wrap grid gap-12 pt-8 pb-24 sm:pb-32 lg:grid-cols-[1fr_1.4fr] lg:items-center">
+      <div data-reveal>
+        <SetFoto />
+      </div>
+      <div>
+        <h2 class="text-4xl sm:text-6xl" data-rijs>Twee manieren om deel te nemen</h2>
+        <div class="mt-10 grid gap-5 sm:grid-cols-2">
+          <div class="rounded-[1.75rem] bg-white p-7 text-rood" data-reveal>
+            <h3 class="text-2xl font-black uppercase">Eigen groep</h3>
+            <p class="tabcijfers mt-4 text-5xl font-black">{euro(cursus.prijs)}</p>
+            <p class="mt-1 text-sm">per groep van max. {maxGroep}, excl. btw ({euro(metBtw(cursus.prijs))} incl.)</p>
+            <p class="mt-4 border-t-2 border-rood/25 pt-4">Bij jou thuis, in de kinderopvang of het clublokaal.</p>
+          </div>
+          <div class="paneel" data-reveal style="--delay:120ms">
+            <h3 class="text-2xl font-black uppercase">Open sessie</h3>
+            <p class="tabcijfers mt-4 text-5xl font-black">{euro(openSessiePrijs)}</p>
+            <p class="mt-1 text-sm text-white/92">per persoon, incl. btw</p>
+            <p class="mt-4 border-t-2 border-white/35 pt-4 text-white/92">Op zaterdag, alleen of als koppel. Data volgen.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Wat je leert -->
+  <section class="wit">
+    <div class="wrap grid gap-14 py-24 sm:py-32 lg:grid-cols-[1fr_1.4fr]">
+      <h2 class="text-5xl sm:text-7xl lg:sticky lg:top-28 lg:self-start" data-rijs>Wat je leert</h2>
+      <ol class="border-t-2 border-rood">
+        {leer.map(([t, u], i) => (
+          <li class="flex gap-6 border-b-2 border-rood/25 py-6" data-reveal style={`--delay:${i * 60}ms`}>
+            <span class="tabcijfers w-10 shrink-0 text-3xl font-black text-rood-diep">{String(i + 1).padStart(2, '0')}</span>
+            <span>
+              <h3 class="text-2xl font-black uppercase">{t}</h3>
+              <p class="mt-1 text-lg">{u}</p>
+            </span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- Voor wie -->
+  <section>
+    <div class="wrap lees py-24 sm:py-32">
+      <h2 class="!mt-0 text-5xl sm:text-7xl" data-rijs>Voor wie?</h2>
+      <p class="text-white/92" data-reveal>
+        Voor jonge ouders en wie binnenkort ouder wordt, voor grootouders die vaak oppassen, voor
+        onthaalouders en begeleiders in de kinderopvang, en voor leiding van jeugdbewegingen en
+        jeugdploegen. Iedereen die regelmatig voor kleine kinderen zorgt.
+      </p>
+      <h3 class="text-2xl" data-reveal>Deelnamebewijs, geen attest</h3>
+      <p class="text-white/92" data-reveal>
+        Na de cursus krijg je een deelnamebewijs met de inhoud en de datum. Het attest levensreddend
+        handelen dat de kinderopvang in Vlaanderen nodig heeft voor de vergunning van Opgroeien, kan
+        ik niet geven. Heb je dat attest nodig, volg dan een opleiding bij een organisatie op de
+        lijst van Opgroeien.
+      </p>
+      <p class="text-white/92" data-reveal>
+        Deze cursus volg je niet voor een papier. Je volgt hem voor jezelf en je naasten: zodat je
+        weet wat je moet doen als je kind, je kleinkind of het kind van de buren zich verslikt of
+        niet meer ademt.
+      </p>
+      <h3 class="text-2xl" data-reveal>Nu al iets weten?</h3>
+      <p class="text-white/92" data-reveal>
+        Op de pagina <a href="/wat-moet-ik-doen">wat moet ik doen bij een hartstilstand</a> staat ook
+        wat er anders is bij een kind of baby. Wil je de techniek voor volwassenen erbij leren, dan is
+        er de <a href="/reanimatiecursus">reanimatiecursus met AED</a>.
+      </p>
+    </div>
+  </section>
+
+  <CtaBand titel="Klaar voor als het ooit moet." tekst="Stel een groep samen of vraag om op de hoogte gehouden te worden van de volgende open sessie." />
+</BaseLayout>

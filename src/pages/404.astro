@@ -1,0 +1,14 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hartslag from '../components/Hartslag.astro';
+---
+<BaseLayout title="Pagina niet gevonden" indexable={false}>
+  <section class="relative overflow-hidden">
+    <div class="wrap py-24 sm:py-32">
+      <h1 class="max-w-[14ch] text-5xl sm:text-7xl" data-rijs>Deze pagina bestaat niet</h1>
+      <p class="mt-6 text-lg text-white/92 sm:text-xl" data-reveal>Maar de rest van de site leeft nog.</p>
+      <a href="/" class="knop knop-vol glans mt-10">Naar de homepage</a>
+    </div>
+    <Hartslag class="h-20 sm:h-28" />
+  </section>
+</BaseLayout>

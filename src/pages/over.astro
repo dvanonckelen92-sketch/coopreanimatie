@@ -1,0 +1,62 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CtaBand from '../components/CtaBand.astro';
+import kat from '../assets/kat-wit.png';
+import Hartslag from '../components/Hartslag.astro';
+import { site } from '../config/site';
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  '@id': `${site.url}/over#persoon`,
+  name: site.owner.name,
+  jobTitle: site.owner.role,
+  worksFor: { '@id': `${site.url}/#organisatie` },
+  homeLocation: { '@type': 'Place', name: site.address.city },
+  knowsAbout: ['Reanimatie', 'AED', 'Redding', 'Duikerhulpverlening'],
+};
+---
+
+<BaseLayout
+  title="Over Dieter, hoger redder en lesgever"
+  description="Dieter Vanonckelen is hoger redder, duiker-redder en duikerhulpverlener uit Gingelom. Met Coop Reanimatie leert hij mensen in de buurt reanimeren."
+  breadcrumb={[{ label: 'Over mij', href: '/over' }]}
+  schema={schema}
+>
+  <section class="relative overflow-hidden">
+    <div class="wrap grid items-center gap-12 pt-14 pb-10 sm:pt-20 lg:grid-cols-[1.4fr_1fr]">
+      <h1 class="text-5xl sm:text-7xl lg:text-[5.6rem]" data-rijs>Ik ben Dieter. Ik leer je reanimeren.</h1>
+      <Image src={kat} alt="" width={480} class="knipper mx-auto h-auto w-2/3 max-w-xs lg:w-full" data-reveal />
+    </div>
+    <Hartslag class="h-16 sm:h-24" />
+  </section>
+
+  <section>
+    <div class="wrap grid gap-14 pb-24 sm:pb-32 lg:grid-cols-[1.4fr_1fr]">
+      <div class="lees text-white/92" data-reveal>
+        <p>
+          Ik ben hoger redder, duiker-redder en duikerhulpverlener. In het water en aan de kant
+          heb ik geleerd dat de eerste minuten het verschil maken, en dat de eerste helper bijna
+          nooit een dokter is. Het is wie toevallig in de buurt staat.
+        </p>
+        <p>
+          Daarom geef ik reanimatieopleidingen. Niet in een zaal met dertig mensen en één pop, maar
+          in kleine groepen waarin iedereen zelf duwt tot het goed zit. Met QCPR-poppen die live
+          tonen wat je doet, zodat je naar huis gaat met vertrouwen in plaats van met een folder.
+        </p>
+        <p>
+          Ik woon in Gingelom en werk vooral in mijn eigen buurt: Gingelom, Sint-Truiden en Heers.
+          Naast mijn job bouw ik websites onder de naam Coop Consult. Coop Reanimatie is de tak waar mijn
+          hart ligt, letterlijk.
+        </p>
+      </div>
+      <ul class="self-start border-t-2 border-white text-2xl font-black uppercase sm:text-3xl" data-reveal style="--delay:120ms">
+        <li class="border-b-2 border-white/40 py-4">Hoger redder</li>
+        <li class="border-b-2 border-white/40 py-4">Duiker-redder</li>
+        <li class="py-4">Duikerhulpverlener</li>
+      </ul>
+    </div>
+  </section>
+  <CtaBand titel="Zin om samen te oefenen?" />
+</BaseLayout>

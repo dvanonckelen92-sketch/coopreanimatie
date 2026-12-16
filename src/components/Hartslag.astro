@@ -1,0 +1,14 @@
+---
+/**
+ * De enige versiering van de site: een witte hartslaglijn over de volle
+ * breedte. `puls` (standaard aan) legt er een lichtpuls over die voortdurend
+ * meeloopt, en op 110 per minuut zodra een ouder element .klopt krijgt.
+ */
+interface Props { class?: string; teken?: boolean; puls?: boolean; dik?: number }
+const { class: klasse = '', teken = true, puls = true, dik = 3 } = Astro.props;
+const d = 'M0 70 H610 l22 -10 l20 10 h34 l18 -62 l24 104 l20 -72 l14 30 h50 H1440';
+---
+<svg class:list={['block w-full', klasse]} viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+  <path d={d} fill="none" stroke="currentColor" stroke-width={dik} stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke" class:list={[teken && 'lijn-teken']} />
+  {puls && <path d={d} fill="none" stroke="currentColor" stroke-width={dik * 2.4} stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke" class="lijn-puls" opacity=".55" />}
+</svg>

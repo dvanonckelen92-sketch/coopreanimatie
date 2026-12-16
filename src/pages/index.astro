@@ -1,0 +1,301 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import StapVisual from '../components/StapVisual.astro';
+import SetFoto from '../components/SetFoto.astro';
+import Hartslag from '../components/Hartslag.astro';
+import CtaBand from '../components/CtaBand.astro';
+import logo from '../assets/logo-wit.png';
+import { opleidingen, verhuur, euro, maxGroep, openSessiePrijs } from '../config/site';
+
+const stappen = [
+  {
+    id: 'herken' as const,
+    titel: 'Reageert hij?',
+    kort: 'Aanspreken, zacht schudden.',
+    tekst: 'Iemand valt neer. Spreek hem luid aan en schud zacht aan de schouders. Reageert hij niet, dan bel je meteen 112.',
+  },
+  {
+    id: 'bel' as const,
+    titel: 'Bel 112',
+    kort: 'Meteen, op luidspreker.',
+    tekst: 'Zet je gsm op luidspreker naast je, zodat je handen vrij zijn. De centralist begeleidt je verder. Is er iemand bij je, stuur die om een AED.',
+  },
+  {
+    id: 'adem' as const,
+    titel: 'Ademt hij?',
+    kort: 'Kijk, luister, voel: max. 10 seconden.',
+    tekst: 'Kantel het hoofd achterover en til de kin op. Breng je oor boven de mond, met je ogen op de borstkas. Kijk of de borst beweegt, luister naar ademhaling en voel of er lucht tegen je oor komt, niet langer dan 10 seconden. Gaspen of happen naar lucht is geen normale ademhaling: dan begin je te duwen.',
+  },
+  {
+    id: 'druk' as const,
+    titel: 'Duw',
+    kort: '5 tot 6 cm diep, 110 per minuut.',
+    tekst: 'Midden op de borstkas, 5 tot 6 cm diep, 100 tot 120 keer per minuut. Laat de borst telkens volledig omhoogkomen. Stop niet tot de hulpdiensten het overnemen.',
+  },
+  {
+    id: 'aed' as const,
+    titel: 'AED',
+    kort: 'Aanzetten en luisteren.',
+    tekst: 'Zet hem aan en doe wat hij zegt. Een AED geeft alleen een schok als dat nodig is. Je kan er niets mee fout doen, wel veel goed.',
+  },
+];
+---
+
+<BaseLayout
+  title="Reanimatie leren in Sint-Truiden en Gingelom"
+  description="Reanimatiecursus met AED in groepjes van max. 6, ook baby- en kinderreanimatie. Of huur Laerdal QCPR-poppen. Voor Sint-Truiden, Gingelom en Heers."
+>
+  <!-- ===== EERSTE SCHERM ===== -->
+  <section class="relative overflow-hidden">
+    <div class="wrap grid items-center gap-8 pt-10 sm:pt-14 lg:grid-cols-[1.15fr_1fr] lg:gap-4">
+      <div>
+        <h1 class="text-[3.6rem] sm:text-[6rem]" data-rijs>Durf te <br />duwen.</h1>
+        <p class="mt-6 max-w-[36ch] text-lg leading-snug text-white/92 sm:text-xl" data-reveal style="--delay:150ms">
+          Bij een hartstilstand is de eerste helper bijna altijd iemand uit de buurt. Leer in drie uur
+          wat je moet doen, in groepjes van maximaal {maxGroep}, in Sint-Truiden, Gingelom en Heers.
+        </p>
+        <div class="mt-8 flex flex-wrap items-center gap-3" data-reveal style="--delay:250ms">
+          <button type="button" class="knop knop-vol glans" data-ritme="Voel het ritme" aria-pressed="false">
+            <span class="tabcijfers grid h-8 min-w-8 place-items-center rounded-full bg-rood px-1.5 text-sm text-white" data-ritme-teller>110</span>
+            <span data-ritme-label>Voel het ritme</span>
+          </button>
+          <a href="/reanimatiecursus" class="knop knop-lijn">Bekijk de opleidingen</a>
+        </div>
+        <p class="mt-4 min-h-6 text-sm font-semibold text-white/92" data-ritme-status aria-live="polite"></p>
+      </div>
+
+      <div class="slag relative" style="transform-origin:50% 45%" data-reveal>
+        <Image
+          src={logo}
+          alt="Logo van Coop Reanimatie: het woord Coop met een kattenkop met oranje ogen, daaronder reanimatie, verhuur en opleidingen"
+          widths={[520, 780, 1040]}
+          sizes="(min-width: 1024px) 560px, 92vw"
+          class="mx-auto h-auto w-full max-w-[560px]"
+          loading="eager"
+        />
+      </div>
+    </div>
+
+    <Hartslag class="mt-6 h-20 sm:h-28" puls dik={4} />
+
+    <!-- De vijf stappen, nog in het eerste scherm -->
+    <div class="wrap pb-14">
+      <ol class="grid border-t-2 border-white/90 sm:grid-cols-2 lg:grid-cols-5">
+        {stappen.map((s, i) => (
+          <li class="flex gap-4 border-b-2 border-white/30 py-5 sm:px-5 lg:border-b-0 lg:border-l-2 lg:first:border-l-0 lg:first:pl-0" data-reveal style={`--delay:${300 + i * 90}ms`}>
+            <span class="tabcijfers text-3xl font-black text-white/70">{i + 1}</span>
+            <span>
+              <span class="block text-xl font-black uppercase">{s.titel}</span>
+              <span class="text-white/92">{s.kort}</span>
+            </span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- ===== WAAROM (witte adempauze) ===== -->
+  <section class="wit">
+    <div class="wrap py-24 sm:py-32">
+      <p class="max-w-[22ch] text-3xl font-black uppercase leading-[1.12] tracking-tight sm:text-[3.4rem]" data-rijs>
+        Elke dag krijgen zo’n <span class="tabcijfers text-rood-diep underline decoration-[5px] underline-offset-[0.06em]">30</span> mensen in België een hartstilstand.
+        <span class="text-rood-diep">9 op de 10</span> overleven het niet.
+      </p>
+      <div class="mt-12 grid gap-8 lg:grid-cols-[1fr_1fr]" data-reveal style="--delay:120ms">
+        <p class="max-w-[52ch] text-lg leading-relaxed">
+          De ziekenwagen is onderweg, maar de minuten tot hij er is, liggen in de handen van wie
+          er staat. Zonder hartmassage krijgen de hersenen geen zuurstof meer. Wie meteen duwt en
+          een AED gebruikt, geeft iemand een echte kans.
+        </p>
+        <p class="self-end text-sm leading-relaxed text-rood">
+          Cijfers geciteerd in
+          <a class="underline" href="https://www.brusselstimes.com/42455/some-10-000-belgians-die-each-year-from-cardiac-arrest">The Brussels Times</a>, mei 2017.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== STAPPEN, MEE SCROLLEN ===== -->
+  <section class="relative" id="stappen">
+    <div class="wrap pt-24 sm:pt-32">
+      <h2 class="max-w-[16ch] text-5xl sm:text-7xl" data-rijs>Wat je doet als iemand neervalt</h2>
+    </div>
+    <div class="wrap mt-10 grid gap-10 pb-24 lg:mt-0 lg:grid-cols-2 lg:gap-20">
+      <div class="hidden lg:block">
+        <div class="sticky top-[18vh] mx-auto aspect-square max-w-[440px]">
+          {stappen.map((s, i) => (
+            <div class:list={['absolute inset-0 grid place-items-center transition-all duration-500', i === 0 ? 'opacity-100' : 'scale-90 opacity-0']} data-visual={s.id}>
+              <StapVisual stap={s.id} class="w-full" />
+            </div>
+          ))}
+        </div>
+      </div>
+      <ol class="space-y-14 lg:space-y-[34vh] lg:py-[22vh]">
+        {stappen.map((s, i) => (
+          <li class:list={['border-transparent transition-colors duration-500 lg:border-l-4 lg:pl-8', i === 0 && 'lg:border-white']} data-stap={s.id}>
+            <StapVisual stap={s.id} class="mb-6 w-28 lg:hidden" />
+            <p class="tabcijfers text-xl font-black uppercase text-white/70">Stap {i + 1} van {stappen.length}</p>
+            <h3 class="mt-2 text-5xl sm:text-6xl">{s.titel}</h3>
+            <p class="mt-5 max-w-[44ch] text-lg leading-relaxed text-white/92 sm:text-xl">{s.tekst}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+    <div class="wrap pb-24">
+      <a href="/wat-moet-ik-doen" class="knop knop-vol glans">Volledige uitleg, ook voor kinderen en baby’s</a>
+    </div>
+  </section>
+
+  <!-- ===== MATERIAAL (wit) ===== -->
+  <section class="wit overflow-hidden">
+    <div class="wrap grid gap-14 py-24 sm:py-32 lg:grid-cols-[1fr_1.3fr] lg:items-end">
+      <div>
+        <h2 class="text-5xl sm:text-7xl" data-rijs>Drie poppen. Drie leeftijden.</h2>
+        <p class="mt-8 max-w-[50ch] text-lg leading-relaxed" data-reveal>
+          Ik werk met de Laerdal Little Family QCPR: een volwassene, een kind en een baby, plus een
+          AED-trainer. Elke pop meet via de QCPR-app hoe diep, hoe snel en hoe volledig je duwt. Je
+          ziet het meteen, dus je stuurt meteen bij.
+        </p>
+      </div>
+      <div data-reveal>
+        <SetFoto class="!rounded-none" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== AANBOD ALS PRIJSLIJST ===== -->
+  <section>
+    <div class="wrap py-24 sm:py-32">
+      <div class="grid gap-6 lg:grid-cols-[1fr_1fr] lg:items-end">
+        <h2 class="text-5xl sm:text-7xl" data-rijs>Opleidingen bij jou</h2>
+        <p class="max-w-[46ch] text-lg leading-relaxed text-white/92" data-reveal>
+          In je bedrijf, je clublokaal of je woonkamer. Materiaal, een deelnamebewijs per deelnemer en
+          verplaatsing tot 25 km zitten in de prijs.
+        </p>
+      </div>
+
+      <ul class="mt-14 border-t-2 border-white">
+        {opleidingen.map((o, i) => (
+          <li data-reveal style={`--delay:${i * 70}ms`}>
+            <a href={o.href} class="glans grid gap-2 border-b-2 border-white/40 py-6 transition-colors hover:border-white sm:grid-cols-[1.4fr_1fr_auto] sm:items-center sm:gap-8">
+              <span>
+                <span class="block text-2xl font-black uppercase sm:text-3xl">{o.naam}</span>
+                <span class="text-white/92">{o.voorWie}</span>
+              </span>
+              <span class="tabcijfers font-bold text-white/92">{o.duur} · max. {o.groep}</span>
+              <span class="flex items-baseline gap-2 sm:justify-end">
+                <span class="tabcijfers text-4xl font-black">{euro(o.prijs)}</span>
+                <span class="text-xs text-white/92">per groep<br />{o.btw === 'incl' ? 'incl.' : 'excl.'} btw</span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p class="mt-6 text-white/92" data-reveal>
+        Alleen of met z’n tweeën? Open sessies baby- en kinderreanimatie op zaterdag, {euro(openSessiePrijs)} per persoon.
+        <a href="/babyreanimatie-cursus" class="font-bold underline">Cursus babyreanimatie</a>
+      </p>
+
+      <div class="paneel mt-20 grid gap-10 lg:grid-cols-[1.2fr_1fr] lg:items-center" data-reveal>
+        <div>
+          <h3 class="text-4xl sm:text-5xl">Zelf lesgeven? Huur de set.</h3>
+          <p class="mt-5 max-w-[46ch] text-lg leading-relaxed text-white/92">
+            Drie QCPR-poppen, een AED-trainer en een tablet met de app. Geleverd, klaargezet en
+            weer opgehaald. Verse luchtwegen per sessie zitten in de prijs.
+          </p>
+          <a href="/reanimatiepop-huren" class="knop knop-vol glans mt-8">Bekijk de huurprijzen</a>
+        </div>
+        <dl class="grid grid-cols-3 border-t-2 border-white">
+          {(['dag', 'weekend', 'week'] as const).map((p, i) => (
+            <div class:list={['pt-4', i > 0 && 'border-l-2 border-white/40 pl-4']}>
+              <dt class="text-xs font-black uppercase tracking-[0.14em] text-white/92">{p}</dt>
+              <dd class="tabcijfers mt-1 text-3xl font-black sm:text-4xl">{euro(verhuur[0][p])}</dd>
+            </div>
+          ))}
+          <p class="col-span-3 mt-3 text-xs text-white/92">Familieset, excl. btw</p>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== LESGEVER ===== -->
+  <section class="bg-rood-diep">
+    <div class="wrap grid gap-12 py-24 sm:py-32 lg:grid-cols-[1.5fr_1fr] lg:items-end">
+      <div>
+        <h2 class="text-5xl sm:text-7xl" data-rijs>Reanimatie is voor mij geen theorie.</h2>
+        <p class="mt-8 max-w-[54ch] text-lg leading-relaxed text-white/92" data-reveal>
+          Ik ben Dieter, hoger redder, duiker-redder en duikerhulpverlener. Ik heb geleerd dat het
+          verschil gemaakt wordt door wie er als eerste is. Daarom geef ik les: zodat meer mensen in
+          mijn eigen buurt durven te handelen.
+        </p>
+        <a href="/over" class="knop knop-lijn mt-8">Meer over mij</a>
+      </div>
+      <ul class="border-t-2 border-white text-2xl font-black uppercase sm:text-3xl" data-reveal style="--delay:120ms">
+        <li class="border-b-2 border-white/40 py-4">Hoger redder</li>
+        <li class="border-b-2 border-white/40 py-4">Duiker-redder</li>
+        <li class="py-4">Duikerhulpverlener</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== WERKGEBIED ===== -->
+  <section>
+    <div class="wrap py-24 sm:py-32">
+      <h2 class="max-w-[18ch] text-5xl sm:text-7xl" data-rijs>Dicht bij huis</h2>
+      <p class="mt-8 max-w-[52ch] text-lg leading-relaxed text-white/92" data-reveal>
+        Ik woon in Gingelom en werk vooral in Gingelom, Sint-Truiden en Heers, met al hun
+        deelgemeenten. Allemaal ruim binnen de 25 km die in de prijs zit.
+      </p>
+      <ul class="mt-14 grid border-t-2 border-white sm:grid-cols-3">
+        {[
+          ['Sint-Truiden', 'Stad'],
+          ['Gingelom', 'Thuisbasis'],
+          ['Heers', 'Buurgemeente'],
+        ].map(([naam, rol], i) => (
+          <li class:list={['flex items-center justify-between gap-4 border-b-2 border-white/40 py-6 sm:block sm:border-b-0', i > 0 && 'sm:border-l-2 sm:pl-6']} data-reveal style={`--delay:${i * 100}ms`}>
+            <span class="block text-3xl font-black uppercase sm:text-4xl lg:text-5xl">{naam}</span>
+            <span class="mt-2 flex items-center gap-2 font-bold text-white/92">
+              {naam === 'Gingelom' && <span class="slag inline-block h-3 w-3 rounded-full bg-white"></span>}
+              {rol}
+            </span>
+          </li>
+        ))}
+      </ul>
+      <a href="/werkgebied" class="mt-10 inline-block font-bold underline">Alle deelgemeenten</a>
+    </div>
+  </section>
+
+  <CtaBand />
+
+  <script>
+    // Stappen: de tekst die het dichtst bij het midden van het scherm staat, is actief.
+    const teksten = Array.from(document.querySelectorAll<HTMLElement>('[data-stap]'));
+    const beelden = Array.from(document.querySelectorAll<HTMLElement>('[data-visual]'));
+    let actief = '';
+    const kies = () => {
+      if (window.innerWidth < 1024) return;
+      const midden = window.innerHeight / 2;
+      let beste = teksten[0];
+      let afstand = Infinity;
+      for (const t of teksten) {
+        const r = t.getBoundingClientRect();
+        const d = Math.abs(r.top + r.height / 2 - midden);
+        if (d < afstand) { afstand = d; beste = t; }
+      }
+      const id = beste?.dataset.stap ?? '';
+      if (id === actief) return;
+      actief = id;
+      teksten.forEach((t) => t.classList.toggle('lg:border-white', t.dataset.stap === id));
+      beelden.forEach((b) => {
+        const aan = b.dataset.visual === id;
+        b.classList.toggle('opacity-100', aan);
+        b.classList.toggle('opacity-0', !aan);
+        b.classList.toggle('scale-90', !aan);
+      });
+    };
+    window.addEventListener('scroll', kies, { passive: true });
+    window.addEventListener('resize', kies);
+    kies();
+  </script>
+</BaseLayout>

@@ -1,0 +1,13 @@
+{
+  "name": "Coop Reanimatie",
+  "short_name": "Coop Reanimatie",
+  "lang": "nl-BE",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#ffffff",
+  "theme_color": "#d0262c",
+  "icons": [
+    { "src": "/favicon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/favicon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

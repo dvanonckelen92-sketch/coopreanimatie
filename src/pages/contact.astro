@@ -1,0 +1,70 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import { site, addressLine } from '../config/site';
+const veld = 'w-full rounded-2xl border-2 border-rood bg-white px-4 py-3 text-[0.95rem] text-rood-nacht placeholder:text-rood/90 transition-colors focus:border-rood focus:outline-none';
+const lbl = 'mb-2 block text-sm font-black uppercase tracking-[0.08em]';
+---
+
+<BaseLayout
+  title="Cursus of huurset aanvragen"
+  description="Vraag een reanimatiecursus, babyreanimatie of een huurset QCPR-poppen aan bij Coop Reanimatie in Gingelom. Je krijgt een voorstel met de exacte prijs."
+  breadcrumb={[{ label: 'Contact', href: '/contact' }]}
+>
+  <PageHero
+    titel="Cursus of huurset aanvragen"
+    intro="Vertel kort wat je zoekt, voor hoeveel mensen en rond welke datum. Je krijgt een voorstel met de exacte prijs."
+  />
+  <section>
+    <div class="wrap grid gap-12 pt-6 pb-24 lg:grid-cols-[1.6fr_1fr]">
+      <form name="aanvraag" method="POST" action="/bedankt" data-netlify="true" netlify-honeypot="bot-field" class="wit space-y-5 rounded-[1.75rem] p-6 sm:p-10">
+        <input type="hidden" name="form-name" value="aanvraag" />
+        <p class="hidden"><label>Laat dit veld leeg <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
+        <div class="grid gap-5 sm:grid-cols-2">
+          <div><label class={lbl} for="naam">Naam *</label><input class={veld} id="naam" name="naam" required autocomplete="name" /></div>
+          <div><label class={lbl} for="organisatie">Bedrijf, club of school</label><input class={veld} id="organisatie" name="organisatie" autocomplete="organization" /></div>
+          <div><label class={lbl} for="email">E-mail *</label><input class={veld} id="email" name="email" type="email" required autocomplete="email" /></div>
+          <div><label class={lbl} for="telefoon">Telefoon</label><input class={veld} id="telefoon" name="telefoon" type="tel" autocomplete="tel" /></div>
+          <div>
+            <label class={lbl} for="wat">Waarvoor? *</label>
+            <select class={veld} id="wat" name="wat" required>
+              <option value="">Kies…</option>
+              <option>Reanimatie en AED basis</option>
+              <option>Baby- en kinderreanimatie (groep)</option>
+              <option>Open sessie baby- en kinderreanimatie</option>
+              <option>Clubsessie</option>
+              <option>Opfrissing</option>
+              <option>Familieset huren</option>
+              <option>Losse pop of AED-trainer huren</option>
+              <option>Iets anders</option>
+            </select>
+          </div>
+          <div><label class={lbl} for="gemeente">Gemeente</label><input class={veld} id="gemeente" name="gemeente" placeholder="bv. Zepperen" /></div>
+          <div><label class={lbl} for="aantal">Aantal deelnemers</label><input class={veld} id="aantal" name="aantal" type="number" min="1" max="60" /></div>
+          <div><label class={lbl} for="datum">Gewenste datum</label><input class={veld} id="datum" name="datum" placeholder="bv. een zaterdag in maart" /></div>
+        </div>
+        <div><label class={lbl} for="bericht">Bericht</label><textarea class={veld} id="bericht" name="bericht" rows="5"></textarea></div>
+        <p class="text-sm">Je gegevens gebruik ik alleen om je aanvraag te beantwoorden. Zie <a class="underline" href="/privacy">privacy</a>.</p>
+        <button type="submit" class="knop knop-vol glans">Verstuur aanvraag</button>
+      </form>
+
+      <aside class="space-y-0 self-start border-t-2 border-white">
+        <div class="border-b-2 border-white/35 py-7">
+          <h2 class="text-2xl">Liever bellen of mailen?</h2>
+          <p class="mt-4"><a class="tabcijfers text-3xl font-black" href={`tel:${site.contact.phoneHref}`}>{site.contact.phone}</a></p>
+          <p class="mt-1"><a class="font-bold underline" href={`mailto:${site.contact.email}`}>{site.contact.email}</a></p>
+          <p class="mt-4 text-sm text-white/92">Coop Reanimatie is een bijberoep. Overdag antwoord ik niet altijd meteen, maar je hoort snel van me.</p>
+        </div>
+        <div class="border-b-2 border-white/35 py-7">
+          <h2 class="text-2xl">Adres</h2>
+          <p class="mt-3">{addressLine}</p>
+          <p class="mt-1 text-sm text-white/92">Ondernemingsnummer {site.company.enterpriseNumber}</p>
+        </div>
+        <div class="py-7">
+          <h2 class="text-2xl">Noodgeval?</h2>
+          <p class="mt-2">Bel <strong class="text-xl">112</strong>. Dit formulier is alleen voor cursussen en verhuur.</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>

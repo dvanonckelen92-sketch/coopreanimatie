@@ -1,0 +1,52 @@
+---
+/**
+ * Pictogrammen voor de vijf stappen: één lijndikte, currentColor, zodat ze
+ * wit staan op rood en rood op wit. Decoratief: de uitleg staat in de tekst.
+ */
+interface Props { stap: 'herken' | 'bel' | 'adem' | 'druk' | 'aed'; class?: string }
+const { stap, class: klasse = '' } = Astro.props;
+const s = { fill: 'none', stroke: 'currentColor', 'stroke-width': 6, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' } as const;
+---
+<svg viewBox="0 0 200 200" class:list={['block', klasse]} aria-hidden="true">
+  {stap === 'herken' && (
+    <g {...s}>
+      <circle cx="100" cy="78" r="30" />
+      <path d="M44 172c6-38 28-58 56-58s50 20 56 58" />
+      <path d="M150 52c8 8 12 18 12 28M162 36c12 12 18 28 18 44" />
+      <path d="M50 52c-8 8-12 18-12 28M38 36c-12 12-18 28-18 44" />
+    </g>
+  )}
+  {stap === 'bel' && (
+    <g>
+      <rect x="58" y="22" width="84" height="156" rx="18" {...s} />
+      <path d="M88 160h24" {...s} />
+      <text x="100" y="108" text-anchor="middle" fill="currentColor" font-size="40" font-weight="900" font-family="Montserrat Variable, sans-serif">112</text>
+      <path d="M156 70c8 8 12 18 12 30s-4 22-12 30M170 56c12 12 18 28 18 44s-6 32-18 44" {...s} />
+    </g>
+  )}
+  {stap === 'adem' && (
+    <g {...s}>
+      <path d="M14 176H186" />
+      <circle cx="46" cy="140" r="22" />
+      <path d="M70 128c20-14 70-16 104 0v28H70z" />
+      <path d="M118 102V78M118 78l-8 8M118 78l8 8" />
+      <path d="M40 104c8-8 8-16 0-24s-8-16 0-24" />
+      <path d="M58 98c6-6 6-12 0-18s-6-12 0-18" />
+      <text x="168" y="56" text-anchor="middle" fill="currentColor" stroke="none" font-size="34" font-weight="900" font-family="Montserrat Variable, sans-serif">10s</text>
+    </g>
+  )}
+  {stap === 'druk' && (
+    <g {...s}>
+      <path d="M40 186c0-46 26-80 60-80s60 34 60 80" />
+      <path class="slag" style="transform-origin:100px 150px" d="M100 168c-18-12-28-22-28-34 0-8 6-14 14-14 6 0 11 4 14 9 3-5 8-9 14-9 8 0 14 6 14 14 0 12-10 22-28 34z" />
+      <path class="slag" style="transform-origin:100px 40px" d="M78 22l22 20 22-20M78 52l22 20 22-20" />
+    </g>
+  )}
+  {stap === 'aed' && (
+    <g {...s}>
+      <rect x="34" y="44" width="132" height="116" rx="22" />
+      <path d="M78 44V30h44v14" />
+      <path d="M104 70l-22 36h22l-6 32 26-42h-22l8-26z" />
+    </g>
+  )}
+</svg>

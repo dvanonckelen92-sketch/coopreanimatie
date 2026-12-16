@@ -1,0 +1,154 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Faq from '../components/Faq.astro';
+import { site, opleidingen, euro, metBtw, maxGroep, gratisKm, kmPrijs, ritten, voorbeeldKm, kmToeslag } from '../config/site';
+
+const programma = [
+  ['Herkennen en alarmeren', 'Wanneer is het een hartstilstand, en wat zeg je tegen 112?'],
+  ['Hartmassage op de QCPR-pop', 'Je oefent tot diepte, tempo en loslaten kloppen. De app toont het live.'],
+  ['Beademen', 'Hoe je de luchtweg opent en beademt, en wat je doet als je dat niet wil of kan.'],
+  ['De AED-trainer', 'Elektroden plakken, luisteren, samenwerken met een tweede helper.'],
+  ['Stabiele zijligging', 'Voor wie wel ademt maar niet reageert.'],
+  ['QCPR-race', 'Twee minuten duwen, de app geeft scores. Een competitieve afsluiter die blijft hangen.'],
+];
+
+const faq = [
+  {
+    v: 'Waar gaat de reanimatiecursus door?',
+    a: `Bij jou: in je bedrijf, je clublokaal, een zaal of je woonkamer. Ik breng alle materiaal mee. Verplaatsing tot ${gratisKm} km vanuit Gingelom zit in de prijs. Is het verder, dan reken ik ${euro(kmPrijs)} per km boven die ${gratisKm} km, heen en terug. Op ${voorbeeldKm} km is dat ${voorbeeldKm - gratisKm} × ${ritten.cursus} × ${euro(kmPrijs)} = ${euro(kmToeslag(voorbeeldKm, ritten.cursus))} extra.`,
+  },
+  {
+    v: 'Waarom maximaal zes deelnemers?',
+    a: 'Met drie poppen krijgt iedereen in een groep van zes genoeg tijd om zelf te duwen. Reanimatie leer je door het te doen, niet door te kijken.',
+  },
+  {
+    v: 'Krijgen deelnemers een attest?',
+    a: 'Nee, wel een deelnamebewijs met de inhoud en de datum van de opleiding. Een officieel attest, zoals voor bedrijfshulpverleners of de kinderopvang, kan ik niet geven. Deze opleiding volg je niet voor een papier, maar voor jezelf en je naasten.',
+  },
+  {
+    v: 'Is dit de wettelijke opleiding tot bedrijfshulpverlener?',
+    a: 'Nee. Dit is een opleiding reanimatie en AED. De wettelijke basisopleiding voor bedrijfshulpverleners (EHBO) is een aparte, langere opleiding bij een organisatie die daarvoor gemeld is bij de FOD Werkgelegenheid.',
+  },
+  {
+    v: 'Wanneer kan de opleiding doorgaan?',
+    a: 'Vooral ’s avonds en in het weekend. Overdag kan ook, maar dan in overleg en met wat meer tijd vooraf.',
+  },
+];
+
+const schema = [
+  ...opleidingen
+    .filter((o) => o.id !== 'baby-kind')
+    .map((o) => ({
+      '@context': 'https://schema.org',
+      '@type': 'Course',
+      name: o.naam,
+      description: `${o.naam} in een groep van maximaal ${o.groep} personen, ${o.duur}. Voor: ${o.voorWie.toLowerCase()}.`,
+      inLanguage: 'nl-BE',
+      provider: { '@id': `${site.url}/#organisatie` },
+      offers: {
+        '@type': 'Offer',
+        category: 'Paid',
+        price: o.btw === 'incl' ? o.prijs : metBtw(o.prijs),
+        priceCurrency: 'EUR',
+      },
+      hasCourseInstance: {
+        '@type': 'CourseInstance',
+        courseMode: 'Onsite',
+        courseWorkload: `PT${Math.floor(o.uren)}H${o.uren % 1 ? '30M' : ''}`,
+      },
+    })),
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faq.map((f) => ({ '@type': 'Question', name: f.v, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  },
+];
+---
+
+<BaseLayout
+  title="Reanimatiecursus met AED in Sint-Truiden"
+  description={`Reanimatiecursus met AED op Laerdal QCPR-poppen, in groepjes van max. ${maxGroep}. Bij jou op locatie in Sint-Truiden, Gingelom en Heers. Vanaf €240 per groep.`}
+  breadcrumb={[{ label: 'Reanimatiecursus', href: '/reanimatiecursus' }]}
+  schema={schema}
+>
+  <PageHero
+    titel="Reanimatiecursus met AED in Sint-Truiden en omstreken"
+    intro={`Drie uur oefenen op echte QCPR-poppen, met live feedback op elke duw. In een groep van maximaal ${maxGroep}, bij jou op locatie in Sint-Truiden, Gingelom, Heers of in de buurt. Voor bedrijven, sportclubs, verenigingen en vriendengroepen.`}
+  />
+
+  <!-- Formules -->
+  <section>
+    <div class="wrap pt-10 pb-24 sm:pb-32">
+      <h2 class="text-4xl sm:text-6xl" data-rijs>Kies een formule</h2>
+      <ul class="mt-12 border-t-2 border-white">
+        {opleidingen.map((o, i) => (
+          <li class="grid gap-3 border-b-2 border-white/40 py-7 sm:grid-cols-[1.4fr_1fr_auto] sm:items-center sm:gap-8" data-reveal style={`--delay:${i * 70}ms`} id={o.id}>
+            <div>
+              <h3 class="text-2xl font-black uppercase sm:text-3xl">{o.naam}</h3>
+              <p class="mt-1 text-white/92">{o.voorWie}</p>
+              {o.id === 'baby-kind' && <a href="/babyreanimatie-cursus" class="mt-2 inline-block font-bold underline">Meer over deze cursus</a>}
+            </div>
+            <p class="tabcijfers font-bold text-white/92">{o.duur} · max. {o.groep} deelnemers</p>
+            <p class="flex items-baseline gap-2 sm:justify-end">
+              <span class="tabcijfers text-4xl font-black">{euro(o.prijs)}</span>
+              <span class="text-xs text-white/92">per groep<br />{o.btw === 'incl' ? 'incl.' : 'excl.'} btw</span>
+            </p>
+          </li>
+        ))}
+      </ul>
+      <p class="mt-6 max-w-[60ch] text-white/92" data-reveal>
+        Bedrijven krijgen prijzen exclusief btw, clubs en particulieren inclusief btw. In elke prijs
+        zitten het materiaal, de QCPR-race, een deelnamebewijs per deelnemer en de verplaatsing tot {gratisKm} km.
+      </p>
+    </div>
+  </section>
+
+  <!-- Programma -->
+  <section class="wit">
+    <div class="wrap grid gap-14 py-24 sm:py-32 lg:grid-cols-[1fr_1.4fr]">
+      <div class="lg:sticky lg:top-28 lg:self-start">
+        <h2 class="text-5xl sm:text-7xl" data-rijs>Wat je leert in drie uur</h2>
+        <p class="mt-6 max-w-[44ch] text-lg leading-relaxed" data-reveal>Weinig slides, veel oefenen. Je gaat naar huis met het gevoel dat je het kan, niet alleen dat je het weet.</p>
+      </div>
+      <ol class="border-t-2 border-rood">
+        {programma.map(([t, u], i) => (
+          <li class="flex gap-6 border-b-2 border-rood/25 py-6" data-reveal style={`--delay:${i * 60}ms`}>
+            <span class="tabcijfers w-10 shrink-0 text-3xl font-black text-rood-diep">{String(i + 1).padStart(2, '0')}</span>
+            <span>
+              <h3 class="text-2xl font-black uppercase">{t}</h3>
+              <p class="mt-1 text-lg">{u}</p>
+            </span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- Voor wie -->
+  <section>
+    <div class="wrap py-24 sm:py-32">
+      <h2 class="text-5xl sm:text-7xl" data-rijs>Voor wie?</h2>
+      <div class="mt-12 grid border-t-2 border-white md:grid-cols-3">
+        {[
+          ['Kleine bedrijven en teams', 'Hangt er een AED aan de muur, dan wil je ook dat je mensen hem durven te gebruiken. Met een groep van zes oefent iedereen zelf, en na een jaar frissen we het op in twee uur.'],
+          ['Sportclubs en verenigingen', 'Een hartstilstand op het veld of in de kantine is geen zeldzaamheid. De clubsessie van tweeënhalf uur past voor of na een training, en de QCPR-race maakt er een groepsmoment van.'],
+          ['Families en vrienden', 'Zes mensen rond de keukentafel, drie poppen op de vloer. Het is de meest gezellige manier om iets te leren dat je hopelijk nooit nodig hebt.'],
+        ].map(([t, u], i) => (
+          <div class:list={['border-b-2 border-white/35 py-7 md:border-b-0 md:pr-8', i > 0 && 'md:border-l-2 md:pl-8']} data-reveal style={`--delay:${i * 90}ms`}>
+            <h3 class="text-2xl font-black uppercase">{t}</h3>
+            <p class="mt-3 text-lg leading-relaxed text-white/92">{u}</p>
+          </div>
+        ))}
+      </div>
+      <p class="mt-10 max-w-[70ch] text-lg leading-relaxed text-white/92" data-reveal>
+        Ook kinderen en baby’s? Daar is een aparte <a class="font-bold underline" href="/babyreanimatie-cursus">cursus baby- en kinderreanimatie</a> voor.
+        Wil je eerst weten wat je moet doen bij een noodgeval, lees dan <a class="font-bold underline" href="/wat-moet-ik-doen">de vijf stappen bij een hartstilstand</a>.
+      </p>
+    </div>
+  </section>
+
+  <Faq titel="Vragen over de reanimatiecursus" items={faq} />
+  <CtaBand />
+</BaseLayout>

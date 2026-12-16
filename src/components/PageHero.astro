@@ -1,0 +1,13 @@
+---
+import Hartslag from './Hartslag.astro';
+interface Props { titel: string; intro: string; }
+const { titel, intro } = Astro.props;
+---
+<section class="relative overflow-hidden">
+  <div class="wrap pt-16 pb-10 sm:pt-24">
+    <h1 class="max-w-5xl text-5xl sm:text-7xl lg:text-[4.75rem]" data-rijs>{titel}</h1>
+    <p class="mt-8 max-w-[60ch] text-lg leading-relaxed text-white/92 sm:text-xl" data-reveal style="--delay:150ms">{intro}</p>
+    <slot />
+  </div>
+  <Hartslag class="h-16 sm:h-24" />
+</section>

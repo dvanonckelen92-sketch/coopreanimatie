@@ -1,0 +1,14 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hartslag from '../components/Hartslag.astro';
+---
+<BaseLayout title="Bedankt voor je aanvraag" indexable={false}>
+  <section class="relative overflow-hidden">
+    <div class="wrap py-24 sm:py-32">
+      <h1 class="max-w-[18ch] text-5xl sm:text-7xl" data-rijs>Bedankt, je aanvraag is goed aangekomen</h1>
+      <p class="mt-6 max-w-[56ch] text-lg text-white/92 sm:text-xl" data-reveal>Je krijgt zo snel mogelijk een antwoord met een voorstel. Ondertussen: weet jij waar de dichtstbijzijnde AED hangt?</p>
+      <a href="/wat-moet-ik-doen" class="knop knop-vol glans mt-10">Lees de vijf stappen</a>
+    </div>
+    <Hartslag class="h-20 sm:h-28" puls />
+  </section>
+</BaseLayout>

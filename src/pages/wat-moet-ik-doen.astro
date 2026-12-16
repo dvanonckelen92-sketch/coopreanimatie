@@ -1,0 +1,307 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import StapVisual from '../components/StapVisual.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Hartslag from '../components/Hartslag.astro';
+import { site } from '../config/site';
+
+const video = {
+  src: '/video/reanimatie-stappen.mp4',
+  poster: '/video/reanimatie-stappen.jpg',
+};
+
+const stappen = [
+  {
+    id: 'herken' as const,
+    titel: 'Controleer of hij reageert',
+    punten: [
+      'Spreek de persoon luid aan en schud zacht aan de schouders.',
+      'Reageert hij niet? Bel dan meteen 112. Wacht niet tot je zeker weet of hij nog ademt.',
+    ],
+  },
+  {
+    id: 'bel' as const,
+    titel: 'Bel 112, meteen',
+    punten: [
+      'Bel 112 en zet je gsm op luidspreker naast je. Zo heb je je handen vrij en begeleidt de centralist je stap voor stap.',
+      'Is er iemand bij je? Stuur die om de dichtstbijzijnde AED.',
+    ],
+  },
+  {
+    id: 'adem' as const,
+    titel: 'Controleer de ademhaling',
+    punten: [
+      'Kantel het hoofd achterover en til de kin op, zodat de luchtweg vrij is.',
+      'Breng je oor boven de mond, met je ogen gericht op de borstkas.',
+      'Kijk of de borstkas beweegt. Luister of je ademhaling hoort. Voel of er lucht tegen je oor komt. Neem daar niet langer dan 10 seconden voor.',
+      'Gaspen, snurken of af en toe happen naar lucht is géén normale ademhaling. Twijfel je, behandel het dan als een hartstilstand en begin te duwen.',
+    ],
+  },
+  {
+    id: 'druk' as const,
+    titel: 'Start de hartmassage',
+    punten: [
+      'Leg de persoon op de rug op een harde ondergrond. Plaats de muis van je hand midden op de borstkas, je andere hand erbovenop.',
+      'Armen gestrekt, schouders recht boven je handen. Duw 5 tot 6 cm diep, 100 tot 120 keer per minuut.',
+      'Laat de borst na elke duw volledig omhoogkomen. Heb je beademen geleerd, geef dan na 30 duwen 2 beademingen. Zo niet: blijf gewoon duwen.',
+    ],
+  },
+  {
+    id: 'aed' as const,
+    titel: 'Gebruik de AED zodra hij er is',
+    punten: [
+      'Zet de AED aan. Hij vertelt je hardop wat je moet doen.',
+      'Kleef de elektroden op de blote borst, zoals de tekening op de elektroden toont. Ga verder met duwen terwijl een ander de elektroden plakt.',
+      'Raak de persoon niet aan als de AED analyseert of schokt. Daarna meteen weer duwen. Stop pas als de hulpdiensten het overnemen of de persoon duidelijk weer normaal ademt.',
+    ],
+  },
+];
+
+const faq = [
+  {
+    v: 'Kan ik iets fout doen bij reanimatie?',
+    a: 'Het enige echte fout is niets doen. Zonder hartmassage overleeft iemand met een hartstilstand het bijna nooit. Een gebroken rib kan gebeuren, maar dat is herstelbaar. Een hersenletsel door zuurstofgebrek niet.',
+  },
+  {
+    v: 'Moet ik ook beademen?',
+    a: 'Heb je beademen geleerd en durf je het, geef dan 2 beademingen na elke 30 duwen. Kan of wil je niet beademen, blijf dan onafgebroken duwen. Alleen duwen is veel beter dan niets.',
+  },
+  {
+    v: 'Kan een AED iemand pijn doen die hem niet nodig heeft?',
+    a: 'Nee. Een AED meet eerst het hartritme en geeft alleen een schok als dat ritme het nodig heeft. Volg gewoon de gesproken instructies.',
+  },
+  {
+    v: 'Hoe snel moet ik duwen?',
+    a: '100 tot 120 keer per minuut, dat is bijna twee keer per seconde. Dat is sneller dan de meeste mensen denken. Gebruik de ritmeknop op deze pagina om het te voelen.',
+  },
+  {
+    v: 'Ben ik verplicht om te helpen?',
+    a: 'In België moet je hulp bieden aan iemand in groot gevaar, zolang je jezelf niet in gevaar brengt. 112 bellen is ook hulp bieden. De centralist vertelt je wat je verder kan doen.',
+  },
+  {
+    v: 'Is reanimatie bij een kind of baby anders?',
+    a: 'Ja. Bij kinderen is de oorzaak vaker een ademhalingsprobleem, dus beademing is belangrijker. Je duwt minder diep, en bij een baby met twee duimen. Ken je alleen de techniek voor volwassenen, gebruik die dan: iets doen is altijd beter dan niets.',
+  },
+];
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faq.map((f) => ({
+      '@type': 'Question',
+      name: f.v,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'VideoObject',
+    name: 'Reanimatie in vijf stappen',
+    description:
+      'Animatie zonder geluid: controleer of iemand reageert, bel 112, controleer de ademhaling, duw 30 keer en gebruik een AED.',
+    thumbnailUrl: new URL(video.poster, site.url).href,
+    contentUrl: new URL(video.src, site.url).href,
+    uploadDate: '2026-12-16',
+    duration: 'PT1M20S',
+    inLanguage: 'nl-BE',
+  },
+];
+---
+
+<BaseLayout
+  title="Hartstilstand: wat moet ik doen?"
+  description="Iemand valt neer en reageert niet? Bel 112, duw hard en snel midden op de borst en gebruik een AED. Stap voor stap uitgelegd, ook voor kinderen en baby's."
+  breadcrumb={[{ label: 'Wat moet ik doen?', href: '/wat-moet-ik-doen' }]}
+  schema={schema}
+>
+  <!-- HERO -->
+  <section class="relative overflow-hidden">
+    <div class="wrap pt-14 pb-8 sm:pt-20">
+      <h1 class="max-w-[14ch] text-5xl sm:text-7xl lg:text-[6.2rem]" data-rijs>Wat moet ik doen als iemand neervalt?</h1>
+      <p class="mt-8 max-w-[58ch] text-lg leading-relaxed text-white/92 sm:text-xl" data-reveal style="--delay:150ms">
+        Reageert iemand niet, bel dan meteen 112. Ademt hij niet normaal, duw dan hard en snel midden op de
+        borst en gebruik een AED zodra je er een hebt. Dat is alles. De rest van deze pagina legt uit
+        hoe, en waarom jij het verschil maakt.
+      </p>
+    </div>
+    <Hartslag class="h-16 sm:h-24" />
+    <div class="wrap pb-16">
+      <ol class="grid border-t-2 border-white sm:grid-cols-3" data-reveal style="--delay:250ms">
+        <li class="flex items-baseline gap-4 border-b-2 border-white/30 py-5 sm:border-b-0 sm:pr-6">
+          <span class="tabcijfers text-5xl font-black">112</span>
+          <span class="font-bold leading-tight">Bel, op luidspreker</span>
+        </li>
+        <li class="flex items-baseline gap-4 border-b-2 border-white/30 py-5 sm:border-b-0 sm:border-l-2 sm:px-6">
+          <span class="tabcijfers text-5xl font-black">5–6</span>
+          <span class="font-bold leading-tight">cm diep, 100 tot 120 keer per minuut</span>
+        </li>
+        <li class="flex items-baseline gap-4 py-5 sm:border-l-2 sm:border-white/30 sm:pl-6">
+          <span class="text-5xl font-black">AED</span>
+          <span class="font-bold leading-tight">Aanzetten en luisteren</span>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- VIDEO -->
+  <section class="pb-20 sm:pb-28">
+    <div class="wrap">
+      <h2 class="text-4xl sm:text-6xl" data-rijs>Bekijk het in 80 seconden</h2>
+      <p class="mt-5 max-w-[56ch] text-lg leading-relaxed text-white/92" data-reveal>
+        De vijf stappen als animatie. Er is geen geluid: alle uitleg staat in beeld en hieronder nog eens
+        uitgeschreven.
+      </p>
+      <figure class="mt-10 overflow-hidden rounded-2xl border-4 border-white bg-rood-nacht" data-reveal>
+        <video
+          class="block aspect-video w-full"
+          src={video.src}
+          poster={video.poster}
+          width="1920"
+          height="1080"
+          controls
+          muted
+          playsinline
+          preload="none"
+          aria-label="Animatie: reanimatie in vijf stappen, zonder geluid"
+        ></video>
+      </figure>
+    </div>
+  </section>
+
+  <!-- STAPPEN -->
+  <section class="wit">
+    <div class="wrap space-y-24 py-24 sm:space-y-32 sm:py-32">
+      {stappen.map((s, i) => (
+        <article class="grid items-center gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+          <div class:list={['mx-auto w-40 sm:w-64 lg:w-full lg:max-w-sm', i % 2 === 1 && 'lg:order-2']} data-reveal>
+            <StapVisual stap={s.id} />
+          </div>
+          <div>
+            <p class="tabcijfers text-xl font-black uppercase text-rood-diep" data-reveal>Stap {i + 1} van {stappen.length}</p>
+            <h2 class="mt-3 text-4xl sm:text-6xl" data-rijs>{s.titel}</h2>
+            <ul class="mt-8 border-t-2 border-rood">
+              {s.punten.map((p, j) => (
+                <li class="flex gap-5 border-b-2 border-rood/25 py-4 text-lg leading-relaxed" data-reveal style={`--delay:${j * 80}ms`}>
+                  <span class="tabcijfers font-black">{String.fromCharCode(97 + j)}</span>
+                  <span>{p}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- RITME -->
+  <section id="ritme" class="relative overflow-hidden">
+    <div class="wrap grid items-center gap-14 py-24 sm:py-32 lg:grid-cols-[1.1fr_1fr]">
+      <div>
+        <h2 class="text-5xl sm:text-7xl" data-rijs>110 per minuut is sneller dan je denkt</h2>
+        <p class="mt-8 max-w-[50ch] text-lg leading-relaxed text-white/92" data-reveal>
+          Druk op de knop en tik mee op de tafel. De hele pagina klopt dan in het tempo waarin je
+          duwt, minutenlang, tot de hulpdiensten er zijn. Het nummer “Stayin’ Alive” zit met iets meer
+          dan 100 slagen per minuut in het juiste tempo, en daarom gebruiken veel lesgevers het als
+          geheugensteun.
+        </p>
+        <p class="mt-4 text-sm text-white/92" data-reveal>Het geluid staat standaard uit. Zet het aan als je wil meetellen met een tik.</p>
+      </div>
+
+      <div class="paneel text-center" data-reveal>
+        <button type="button" class="slag glans mx-auto grid aspect-square w-full max-w-[17rem] place-items-center rounded-full border-[3px] border-white bg-white text-rood" data-ritme="Start" aria-pressed="false">
+          <span>
+            <span class="tabcijfers block text-7xl font-black" data-ritme-teller>110</span>
+            <span class="block text-sm font-black uppercase tracking-[0.14em]" data-ritme-label>Start</span>
+          </span>
+        </button>
+        <p class="mt-6 min-h-12 font-semibold" data-ritme-status aria-live="polite">Druk op de knop om te starten.</p>
+        <label class="mt-2 inline-flex cursor-pointer items-center gap-3 text-sm font-bold">
+          <input type="checkbox" class="h-5 w-5 accent-white" data-ritme-geluid />
+          Tik laten horen
+        </label>
+      </div>
+    </div>
+    <Hartslag class="h-16 sm:h-24" puls teken={false} />
+  </section>
+
+  <!-- KINDEREN -->
+  <section class="wit">
+    <div class="wrap py-24 sm:py-32">
+      <div class="grid gap-8 lg:grid-cols-2 lg:items-end">
+        <h2 class="text-5xl sm:text-7xl" data-rijs>Bij een kind is het anders</h2>
+        <p class="max-w-[50ch] text-lg leading-relaxed" data-reveal>
+          Bij kinderen begint een hartstilstand meestal met een ademhalingsprobleem, niet met het
+          hart. Daarom is beademen bij hen extra belangrijk.
+        </p>
+      </div>
+      <dl class="mt-14 border-t-2 border-rood">
+        {[
+          ['Begin met 5 beademingen', 'Open de luchtweg en geef eerst 5 rustige beademingen. Daarna wissel je af tussen 15 keer duwen en 2 beademingen.'],
+          ['Kind: één of twee handen', 'Duw een derde van de diepte van de borstkas in, ongeveer 5 cm, in hetzelfde tempo van 100 tot 120 per minuut.'],
+          ['Baby: twee duimen', 'Sinds de richtlijnen van 2025 duw je bij een baby met twee duimen, ongeveer 4 cm diep. Vroeger was dat met twee vingers.'],
+        ].map(([t, u], i) => (
+          <div class="grid gap-2 border-b-2 border-rood/25 py-6 md:grid-cols-[1fr_1.4fr] md:gap-10" data-reveal style={`--delay:${i * 90}ms`}>
+            <dt class="text-2xl font-black uppercase sm:text-3xl">{t}</dt>
+            <dd class="text-lg leading-relaxed">{u}</dd>
+          </div>
+        ))}
+      </dl>
+      <p class="mt-10 max-w-[62ch] text-lg leading-relaxed" data-reveal>
+        <strong>Ken je alleen de techniek voor volwassenen?</strong> Gebruik die dan gewoon, ook bij
+        een kind. Iets doen is altijd beter dan niets. Wil je het echt onder de knie krijgen, volg dan de
+        <a href="/babyreanimatie-cursus" class="font-bold underline">cursus baby- en kinderreanimatie</a>.
+      </p>
+    </div>
+  </section>
+
+  <!-- VANDAAG AL -->
+  <section class="bg-rood-diep">
+    <div class="wrap grid gap-12 py-24 sm:py-32 lg:grid-cols-2">
+      <div>
+        <h2 class="text-5xl sm:text-7xl" data-rijs>Vandaag al iets doen</h2>
+        <p class="mt-6 text-lg text-white/92" data-reveal>Drie kleine dingen, zonder cursus, die het verschil maken op de dag dat het nodig is.</p>
+      </div>
+      <ol class="border-t-2 border-white">
+        {[
+          ['Zoek de AED in je straat', 'Kijk eens rond op je werk, in je sporthal, aan het gemeentehuis of de apotheek. Weet waar hij hangt vóór je hem nodig hebt.'],
+          ['Sla 112 op als snelkeuze', 'Je denkt minder helder onder stress. Een nummer dat je niet moet zoeken, scheelt tijd.'],
+          ['Deel deze pagina', 'Met je gezin, je ploeg of je collega’s. Hoe meer mensen de vijf stappen kennen, hoe groter de kans dat er iemand handelt.'],
+        ].map(([t, u], i) => (
+          <li class="flex gap-5 border-b-2 border-white/35 py-6" data-reveal style={`--delay:${i * 100}ms`}>
+            <span class="tabcijfers text-4xl font-black text-white/70">{i + 1}</span>
+            <span><strong class="block text-xl font-black uppercase">{t}</strong><span class="mt-1 block text-white/92">{u}</span></span>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="wit">
+    <div class="wrap max-w-4xl py-24 sm:py-32">
+      <h2 class="text-5xl sm:text-6xl" data-rijs>Veelgestelde vragen</h2>
+      <div class="mt-12 border-t-2 border-rood">
+        {faq.map((f) => (
+          <details class="group border-b-2 border-rood/25 py-6" data-reveal>
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-6 [&::-webkit-details-marker]:hidden">
+              <h3 class="text-xl font-black uppercase leading-tight tracking-tight sm:text-2xl">{f.v}</h3>
+              <span class="grid h-10 w-10 shrink-0 place-items-center rounded-full border-[2.5px] border-rood transition-transform duration-300 group-open:rotate-45 group-open:bg-rood group-open:text-white" aria-hidden="true">
+                <svg width="14" height="14" viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+              </span>
+            </summary>
+            <p class="mt-4 max-w-[62ch] text-lg leading-relaxed">{f.a}</p>
+          </details>
+        ))}
+      </div>
+      <p class="mt-12 max-w-[64ch] text-sm leading-relaxed text-rood">
+        Deze uitleg volgt de richtlijnen van de <a class="underline" href="https://www.cprguidelines.eu/">European Resuscitation Council</a>,
+        die de Belgische Reanimatieraad in november 2025 voorstelde
+        (<a class="underline" href="https://www.vrt.be/vrtnws/nl/2025/11/08/nieuwe-richtlijnen-reanimatie/">VRT NWS</a>).
+        Ze vervangt geen opleiding. Bijgewerkt op 16 december 2026 door {site.owner.name}, hoger redder.
+      </p>
+    </div>
+  </section>
+
+  <CtaBand titel="Lezen is goed. Oefenen is beter." tekst="Op een QCPR-pop voel je hoe diep 5 cm is, en zie je meteen of je tempo klopt. Drie uur, maximaal zes mensen, bij jou in de buurt." />
+</BaseLayout>

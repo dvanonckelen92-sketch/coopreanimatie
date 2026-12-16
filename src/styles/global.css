@@ -1,0 +1,145 @@
+@import '@fontsource-variable/montserrat';
+@import 'tailwindcss';
+
+/*
+  Eén rood. Het logorood is de grond, de letter en de knop. Wit is de enige
+  adempauze; op wit staat tekst in donker rood, nooit in zwart. Oranje
+  bestaat alleen in de kattenogen.
+*/
+@theme {
+  --font-sans: 'Montserrat Variable', ui-sans-serif, system-ui, sans-serif;
+
+  --color-rood: #d0262c;
+  --color-rood-diep: #b51f25;
+  --color-rood-nacht: #7e1418;
+  --color-rood-licht: #e8474c;
+  --color-roze: #fbe3e3;
+  --color-oog: #f58a1f;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    background: var(--color-rood);
+    scrollbar-color: #ffffff var(--color-rood-diep);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+  body {
+    @apply bg-rood font-sans text-white antialiased;
+    caret-color: #fff;
+  }
+  h1, h2, h3 { @apply font-black uppercase text-balance; letter-spacing: -0.02em; line-height: 0.92; overflow-wrap: break-word; hyphens: auto; }
+  p, dd, li { @apply text-pretty; }
+  ::selection { background: #fff; color: var(--color-rood); }
+  .wit ::selection { background: var(--color-rood); color: #fff; }
+  :focus-visible { outline: 3px solid #fff; outline-offset: 3px; border-radius: 6px; }
+  .wit :focus-visible { outline-color: var(--color-rood); }
+  a { text-underline-offset: 0.22em; text-decoration-thickness: 2px; }
+  input, select, textarea { caret-color: var(--color-rood); }
+}
+
+@layer components {
+  .wrap { @apply mx-auto w-full max-w-[1320px] px-5 sm:px-10; }
+
+  /* Witte adempauze. Alles erin wordt rood. */
+  .wit { @apply bg-white text-rood; }
+
+  /* Lopende tekst */
+  .lees p { @apply mb-5 max-w-[68ch] text-lg leading-relaxed; }
+  .lees h2 { @apply mt-14 mb-5 text-3xl sm:text-5xl; }
+  .lees h3 { @apply mt-8 mb-2 text-xl; }
+  .lees a { @apply font-bold underline; }
+
+  /* Knoppen: witte pillen. Vol = actief/primair, omlijnd = secundair. */
+  .knop {
+    @apply relative inline-flex items-center gap-3 overflow-hidden rounded-full border-[2.5px] border-white px-7 py-3.5 text-[0.95rem] font-extrabold uppercase tracking-wide transition-[background-color,color,transform] duration-200;
+  }
+  .knop:hover { transform: translateY(-2px); }
+  .knop:active { transform: translateY(0) scale(0.98); }
+  .knop-vol { @apply bg-white text-rood; }
+  .knop-lijn { @apply text-white hover:bg-white hover:text-rood; }
+  .wit .knop { @apply border-rood; }
+  .wit .knop-vol { @apply bg-rood text-white; }
+  .wit .knop-lijn { @apply text-rood hover:bg-rood hover:text-white; }
+
+  /* Paneel: omlijnd, afgerond, geen schaduw. */
+  .paneel { @apply rounded-[1.75rem] border-[2.5px] border-white/90 p-6 sm:p-8; }
+  .wit .paneel { @apply border-rood; }
+
+  /* Glans: een lichtveeg die over een vlak trekt. */
+  .glans { position: relative; overflow: hidden; isolation: isolate; }
+  .glans::after {
+    content: '';
+    position: absolute;
+    inset: -20% auto -20% -60%;
+    width: 45%;
+    background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.28) 45%, rgba(255, 255, 255, 0.05) 60%, transparent);
+    transform: skewX(-18deg) translateX(0);
+    pointer-events: none;
+    z-index: 2;
+    opacity: 0;
+  }
+  .glans:hover::after, .glans.veeg::after { animation: veeg 0.9s cubic-bezier(0.22, 1, 0.36, 1); }
+}
+
+@keyframes veeg {
+  0% { opacity: 1; transform: skewX(-18deg) translateX(0); }
+  100% { opacity: 0; transform: skewX(-18deg) translateX(420%); }
+}
+
+/* ---------- Binnenkomen bij scrollen: zichtbaar standaard, enkel met JS ---------- */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(36px);
+  filter: blur(6px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1), filter 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: var(--delay, 0ms);
+}
+.js [data-reveal].is-visible { opacity: 1; transform: none; filter: none; }
+
+/* Koppen die van onder een lat omhoog schuiven. */
+.js [data-rijs] { clip-path: inset(0 0 100% 0); transform: translateY(0.35em); transition: clip-path 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1); transition-delay: var(--delay, 0ms); }
+.js [data-rijs].is-visible { clip-path: inset(0 0 -10% 0); transform: none; }
+
+/* ---------- Hartslaglijn ---------- */
+.lijn-teken { stroke-dasharray: 2400; stroke-dashoffset: 2400; animation: teken 2.2s cubic-bezier(0.65, 0, 0.35, 1) 0.2s forwards; }
+@keyframes teken { to { stroke-dashoffset: 0; } }
+
+/* De piek die meeloopt: een lichtpuls over de lijn. */
+/* Loopt altijd, rustig; op het ritme van 110 per minuut zodra .klopt aan staat. */
+.lijn-puls { stroke-dasharray: 180 2400; stroke-dashoffset: 2580; opacity: 0; animation: puls-loop 2.2s linear 2.4s infinite; }
+.klopt .lijn-puls { animation-duration: 0.545s; animation-delay: 0s; }
+@keyframes puls-loop { from { stroke-dashoffset: 2580; opacity: 0.55; } to { stroke-dashoffset: 0; opacity: 0.55; } }
+
+/* Hart van de pagina: op 110 per minuut is één slag 0,545 s. */
+.klopt .slag { animation: slag 0.545s cubic-bezier(0.3, 0, 0.2, 1) infinite; }
+@keyframes slag {
+  0% { transform: scale(1); }
+  16% { transform: scale(0.94); }
+  55% { transform: scale(1.01); }
+  100% { transform: scale(1); }
+}
+.klopt .flits { animation: flits 0.545s ease-out infinite; }
+@keyframes flits {
+  0% { opacity: 0.1; }
+  100% { opacity: 0; }
+}
+
+/* Kattenogen knipperen af en toe. */
+.knipper { animation: knipper 7s infinite; transform-origin: 50% 42%; }
+@keyframes knipper {
+  0%, 94%, 100% { transform: scaleY(1); }
+  96.5% { transform: scaleY(0.12); }
+}
+
+.tabcijfers { font-variant-numeric: tabular-nums; }
+
+@media (prefers-reduced-motion: reduce) {
+  .lijn-teken { animation: none; stroke-dashoffset: 0; }
+  .lijn-puls { animation: none !important; opacity: 0; }
+  .klopt .slag, .klopt .flits, .knipper, .glans::after { animation: none !important; }
+  .js [data-reveal], .js [data-rijs] { opacity: 1; transform: none; filter: none; clip-path: none; }
+}

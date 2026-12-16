@@ -1,0 +1,43 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/logo-wit.png';
+import { site, addressLine, legalIdentity } from '../config/site';
+const jaar = new Date().getFullYear();
+---
+
+<footer class="bg-rood-nacht">
+  <div class="wrap grid gap-12 py-20 lg:grid-cols-[1.2fr_1fr_1fr]">
+    <div>
+      <Image src={logo} alt="Coop Reanimatie, verhuur en opleidingen" width={360} class="h-auto w-64" />
+      <p class="mt-8 max-w-sm text-white/92">
+        Reageert iemand niet? Bel meteen <strong class="text-white">112</strong>.
+        <a href="/wat-moet-ik-doen" class="font-bold underline">Lees de vijf stappen.</a>
+      </p>
+    </div>
+    <nav aria-label="Aanbod">
+      <p class="text-sm font-black uppercase tracking-[0.14em]">Aanbod</p>
+      <ul class="mt-4 space-y-2.5 text-white/92">
+        <li><a class="hover:text-white hover:underline" href="/reanimatiecursus">Reanimatiecursus met AED</a></li>
+        <li><a class="hover:text-white hover:underline" href="/babyreanimatie-cursus">Baby- en kinderreanimatie</a></li>
+        <li><a class="hover:text-white hover:underline" href="/reanimatiepop-huren">Reanimatiepop huren</a></li>
+        <li><a class="hover:text-white hover:underline" href="/werkgebied">Werkgebied</a></li>
+        <li><a class="hover:text-white hover:underline" href="/over">Over Dieter</a></li>
+      </ul>
+    </nav>
+    <div>
+      <p class="text-sm font-black uppercase tracking-[0.14em]">Contact</p>
+      <address class="mt-4 space-y-2.5 not-italic text-white/92">
+        <p>{addressLine}</p>
+        <p><a class="hover:text-white hover:underline tabcijfers" href={`tel:${site.contact.phoneHref}`}>{site.contact.phone}</a></p>
+        <p><a class="hover:text-white hover:underline" href={`mailto:${site.contact.email}`}>{site.contact.email}</a></p>
+      </address>
+      <a href="/contact" class="knop knop-lijn mt-6">Cursus of set aanvragen</a>
+    </div>
+  </div>
+  <div class="border-t-2 border-white/20">
+    <div class="wrap flex flex-col gap-2 py-6 text-xs text-white/70 sm:flex-row sm:items-center sm:justify-between">
+      <p>© {jaar} {legalIdentity}. Ondernemingsnummer {site.company.enterpriseNumber}.</p>
+      <p><a href="/privacy" class="hover:text-white">Privacy</a><span class="mx-2">·</span>Een merk van <a href={site.parentBrand.url} class="hover:text-white" rel="nofollow">Coop Consult</a></p>
+    </div>
+  </div>
+</footer>

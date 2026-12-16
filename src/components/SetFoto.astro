@@ -1,0 +1,35 @@
+---
+/**
+ * Productfoto van de Laerdal Little Family QCPR, de set die verhuurd en in
+ * de opleidingen gebruikt wordt. Witte foto, dus op rood in een wit vlak.
+ */
+import { Image } from 'astro:assets';
+import familie from '../assets/foto/little-family-qcpr.jpg';
+import aed from '../assets/foto/aed-trainer.jpg';
+interface Props { metAed?: boolean; class?: string }
+const { metAed = false, class: klasse = '' } = Astro.props;
+---
+<figure class:list={['overflow-hidden rounded-[1.75rem] bg-white text-rood', klasse]}>
+  <div class:list={['grid items-center', metAed && 'grid-cols-[2fr_1fr]']}>
+    <Image
+      src={familie}
+      alt="Laerdal Little Family QCPR: een volwassen pop, een kindpop en een babypop met draagtas en tablet met de QCPR-app"
+      widths={[480, 720, 848]}
+      sizes="(min-width: 1024px) 600px, 92vw"
+      class="h-auto w-full"
+    />
+    {metAed && (
+      <Image
+        src={aed}
+        alt="Laerdal AED-trainer, een oefentoestel zonder echte schok"
+        widths={[240, 424]}
+        sizes="(min-width: 1024px) 300px, 30vw"
+        class="h-auto w-full"
+      />
+    )}
+  </div>
+  <figcaption class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-t-2 border-rood/25 px-6 py-4">
+    <span class="font-black uppercase">Little Anne, Little Junior en Little Baby QCPR{metAed && ' + AED-trainer'}</span>
+    <span class="text-xs">Foto: Laerdal Medical</span>
+  </figcaption>
+</figure>

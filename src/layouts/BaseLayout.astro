@@ -1,0 +1,258 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../config/site';
+
+interface Props {
+  title: string;
+  description?: string;
+  indexable?: boolean;
+  /** Extra JSON-LD voor deze pagina (Course, Service, FAQPage, ...). */
+  schema?: Record<string, unknown> | Record<string, unknown>[] | null;
+  breadcrumb?: { label: string; href: string }[];
+  updated?: Date;
+}
+
+const {
+  title,
+  description = site.description,
+  indexable = true,
+  schema = null,
+  breadcrumb = [],
+  updated = new Date(site.contentUpdated),
+} = Astro.props;
+
+const canonical = new URL(
+  Astro.url.pathname.replace(/(\/index)?(\.html)?$/, ''),
+  site.url
+).href;
+const fullTitle = title === site.name ? title : `${title} | ${site.name}`;
+const ogImage = new URL('/og-image.png', site.url).href;
+
+const alleGemeenten = site.werkgebied.flatMap((g) => [g.naam, ...g.deelgemeenten]);
+
+const business = {
+  '@context': 'https://schema.org',
+  '@type': 'LocalBusiness',
+  '@id': `${site.url}/#organisatie`,
+  name: site.name,
+  alternateName: ['CoopReanimatie', 'Coop Reanimatie Gingelom'],
+  url: site.url,
+  email: site.contact.email,
+  telephone: site.contact.phoneHref,
+  description: site.description,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: site.address.street,
+    postalCode: site.address.postalCode,
+    addressLocality: site.address.city,
+    addressCountry: site.address.country,
+  },
+  areaServed: alleGemeenten.map((name) => ({
+    '@type': 'Place',
+    name,
+    address: { '@type': 'PostalAddress', addressCountry: 'BE' },
+  })),
+  knowsAbout: [
+    'Reanimatie',
+    'Cardiopulmonaire reanimatie',
+    'AED',
+    'Babyreanimatie',
+    'Kinderreanimatie',
+    'Laerdal QCPR',
+  ],
+  founder: {
+    '@type': 'Person',
+    '@id': `${site.url}/over#persoon`,
+    name: site.owner.name,
+    jobTitle: site.owner.role,
+  },
+  parentOrganization: {
+    '@type': 'Organization',
+    name: site.parentBrand.name,
+    url: site.parentBrand.url,
+  },
+  identifier: {
+    '@type': 'PropertyValue',
+    name: 'Ondernemingsnummer',
+    value: site.company.enterpriseNumber,
+  },
+  priceRange: '€€',
+  logo: new URL('/favicon-512.png', site.url).href,
+  image: ogImage,
+};
+
+const webpage = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  '@id': `${canonical}#pagina`,
+  url: canonical,
+  name: fullTitle,
+  description,
+  inLanguage: 'nl-BE',
+  dateModified: updated.toISOString(),
+  author: { '@id': `${site.url}/over#persoon` },
+  publisher: { '@id': `${site.url}/#organisatie` },
+};
+
+const breadcrumbSchema =
+  breadcrumb.length > 0
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: [{ label: 'Home', href: '/' }, ...breadcrumb].map((k, i) => ({
+          '@type': 'ListItem',
+          position: i + 1,
+          name: k.label,
+          item: new URL(k.href, site.url).href,
+        })),
+      }
+    : null;
+
+const extra = schema ? (Array.isArray(schema) ? schema : [schema]) : [];
+const blokken = [business, webpage, ...(breadcrumbSchema ? [breadcrumbSchema] : []), ...extra];
+---
+
+<!doctype html>
+<html lang="nl-BE">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta
+      name="robots"
+      content={indexable ? 'index, follow, max-image-preview:large, max-snippet:-1' : 'noindex, follow'}
+    />
+    <meta name="last-modified" content={updated.toISOString()} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="nl_BE" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Logo van Coop Reanimatie" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96" />
+    <link rel="apple-touch-icon" href="/favicon-180.png" sizes="180x180" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#d0262c" />
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="LLMs.txt" />
+    {blokken.map((b) => <script type="application/ld+json" set:html={JSON.stringify(b)} is:inline />)}
+    <script is:inline>document.documentElement.classList.add('js');</script>
+  </head>
+
+  <body class="flex min-h-screen flex-col">
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[70] focus:rounded-full focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-rood"
+    >Naar de hoofdinhoud</a>
+
+    <!-- Leesvoortgang als hartslaglijn bovenaan. Puur decoratief. -->
+    <div class="pointer-events-none fixed inset-x-0 top-0 z-[60] h-1" aria-hidden="true">
+      <div id="voortgang" class="h-full origin-left bg-white" style="transform: scaleX(0)"></div>
+    </div>
+
+    <!-- Lichtflits per hartslag, enkel zichtbaar als het ritme loopt. -->
+    <div class="flits pointer-events-none fixed inset-0 z-[55] bg-white opacity-0" aria-hidden="true"></div>
+
+    <Header />
+    <main id="main" class="flex-1">
+      <slot />
+    </main>
+    <Footer />
+
+    <script>
+      // Binnenzweven: failsafe, bij twijfel tonen. Zelfde aanpak als coopconsult.be.
+      const items = Array.from(document.querySelectorAll<HTMLElement>("[data-reveal], [data-rijs]"));
+      const toonAlles = () => items.forEach((i) => i.classList.add('is-visible'));
+      const rustig = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const balk = document.getElementById('voortgang');
+
+      const voortgang = () => {
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        if (balk) balk.style.transform = `scaleX(${max > 0 ? Math.min(1, window.scrollY / max) : 0})`;
+      };
+
+      if (rustig) {
+        toonAlles();
+      } else {
+        const controleer = () => {
+          const grens = window.innerHeight * 0.9;
+          for (let i = items.length - 1; i >= 0; i--) {
+            if (items[i].getBoundingClientRect().top < grens) {
+              items[i].classList.add('is-visible');
+              items.splice(i, 1);
+            }
+          }
+        };
+        window.addEventListener('scroll', controleer, { passive: true });
+        window.addEventListener('resize', controleer);
+        window.addEventListener('load', controleer);
+        controleer();
+        window.addEventListener('error', toonAlles, { once: true });
+      }
+      window.addEventListener('scroll', voortgang, { passive: true });
+      voortgang();
+
+      /*
+        Het ritme: elke knop met data-ritme zet de hele pagina aan het kloppen
+        op 110 per minuut. Tellers met data-ritme-teller tellen tot 30, een
+        element met data-ritme-status zegt wat je doet, een vinkje met
+        data-ritme-geluid laat een tik horen. Eén klok voor de hele pagina.
+      */
+      const knoppen = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-ritme]'));
+      if (knoppen.length) {
+        const html = document.documentElement;
+        const tellers = Array.from(document.querySelectorAll<HTMLElement>('[data-ritme-teller]'));
+        const statussen = Array.from(document.querySelectorAll<HTMLElement>('[data-ritme-status]'));
+        const geluid = document.querySelector<HTMLInputElement>('[data-ritme-geluid]');
+        let klok: number | undefined;
+        let tel = 0;
+        let ctx: AudioContext | undefined;
+
+        const tik = () => {
+          if (!geluid?.checked) return;
+          ctx ??= new AudioContext();
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.frequency.value = tel === 30 ? 880 : 620;
+          gain.gain.setValueAtTime(0.22, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.07);
+          osc.connect(gain).connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.08);
+        };
+        const zet = (tekst: string) => statussen.forEach((s) => (s.textContent = tekst));
+        const slag = () => {
+          tel = tel >= 30 ? 1 : tel + 1;
+          tellers.forEach((t) => (t.textContent = String(tel)));
+          tik();
+          zet(tel === 30 ? 'Geleerd om te beademen? Geef nu 2 beademingen.' : 'Duw 5 tot 6 cm diep en laat telkens volledig los.');
+        };
+        const stop = () => {
+          clearInterval(klok);
+          klok = undefined;
+          tel = 0;
+          html.classList.remove('klopt');
+          tellers.forEach((t) => (t.textContent = '110'));
+          knoppen.forEach((k) => { k.setAttribute('aria-pressed', 'false'); k.querySelector('[data-ritme-label]')!.textContent = k.dataset.ritme || 'Voel het ritme'; });
+          zet('Gestopt.');
+        };
+        const start = () => {
+          html.classList.add('klopt');
+          knoppen.forEach((k) => { k.setAttribute('aria-pressed', 'true'); k.querySelector('[data-ritme-label]')!.textContent = 'Stop het ritme'; });
+          slag();
+          klok = window.setInterval(slag, 60000 / 110);
+        };
+        knoppen.forEach((k) => k.addEventListener('click', () => (klok ? stop() : start())));
+      }
+    </script>
+  </body>
+</html>
