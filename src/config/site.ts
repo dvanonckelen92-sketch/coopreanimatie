@@ -79,10 +79,10 @@ export const site = {
 } as const;
 
 export const nav = [
+  { label: 'Wat moet ik doen?', href: '/wat-moet-ik-doen' },
   { label: 'Opleidingen', href: '/reanimatiecursus' },
   { label: 'Baby & kind', href: '/babyreanimatie-cursus' },
   { label: 'Huren', href: '/reanimatiepop-huren' },
-  { label: 'Wat moet ik doen?', href: '/wat-moet-ik-doen' },
   { label: 'Over mij', href: '/over' },
 ] as const;
 

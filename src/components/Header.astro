@@ -14,13 +14,13 @@ const pad = Astro.url.pathname.replace(/(\.html)?$/, '').replace(/\/$/, '') || '
     </a>
 
     <nav aria-label="Hoofdmenu" class="hidden lg:block">
-      <ul class="flex items-center gap-7 text-[0.82rem] font-extrabold uppercase tracking-[0.08em]">
+      <ul class="flex items-center gap-5 whitespace-nowrap text-[0.82rem] font-extrabold uppercase tracking-[0.08em] xl:gap-7">
         {nav.map((item) => (
           <li>
             <a
               href={item.href}
               aria-current={pad === item.href ? 'page' : undefined}
-              class:list={['py-2 decoration-2 underline-offset-[0.5em] hover:underline', pad === item.href && 'underline']}
+              class:list={['whitespace-nowrap py-2 decoration-2 underline-offset-[0.5em] hover:underline', pad === item.href && 'underline']}
             >{item.label}</a>
           </li>
         ))}
